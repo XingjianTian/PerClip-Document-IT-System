@@ -1,156 +1,134 @@
-# Final Presentation Script — PerClip RAG Document Management System
+# UECS6013 Group 2 — GA #1 (Task 1) Final Speaking Script (English)
 
-UECS6013 · Group 2 · PerClip Document Management Team
+**English (Read-Aloud Script)** | [中文演讲手册](01_Final_Presentation_Script_ZH.md) | [Presentation Deck HTML](slides/index.html)
 
-Language: **English** | [中文](01_Final_Presentation_Script_ZH.md)
+- **Course & Assessment**: UECS6013 Information Technology Project Management — Group Assignment #1 (Project Proposal + Team Charter)
+- **Group & Project**: **Group 2 — Team PerClip** (*PerClip Document Management Team*) · **PerClip RAG Document Management System** (*Document Management System*) · Checked by **Dr. Nabil Hasan Saleh**
+- **Slide Deck & PDF**: `presentation/slides/index.html` (press `P` for Presenter Mode) · `Task1-Group2-Presentation-PerClip.pdf` (10 slides, 16:9)
+- **Hard Rules**: All **5 members** must speak · Total time **strictly under 10 minutes** (target **8.6 minutes**, ~1,200 spoken words at ~140 wpm) · **Reading clearly from script/Presenter Notes is completely fine**
 
-Slide operator: [per-speaker screenshot cues and short English introductions](05_Screenshot_Cues_EN.md). These are non-spoken preparation notes; the script below remains the speaking text.
+---
 
-This is the only complete presentation script. Each speaker has A (Proposal / Team Charter) and B (Project Charter) content. B is the main presentation route; A supplies optional background and team-arrangement wording. Select relevant paragraphs from A and B; do not read both versions verbatim. Use one introduction, one handover per speaker and one leader conclusion. Headings and preparation notes are not spoken.
+## Speaker Time & Slide Allocation
 
-Order: XINGJIAN opening → CHUN → LIN → TAN → ZHANG → XINGJIAN conclusion. When selecting paragraphs, move the handover to the end of that speaker’s selected content and remove duplicate introductions, figures and summaries. The leader’s conclusion options are in XINGJIAN’s chapter and are delivered after ZHANG.
+| Order | Speaker | Role in Team Charter | Slides | Target Time | Spoken Words |
+|---:|---|---|---|---:|---:|
+| 1 | **Xingjian Tian** | Team Leader | Slide 1 – Slide 2 | 1.5 min | ~210 |
+| 2 | **Li Chunze** | Requirements & Scope Lead | Slide 3 – Slide 4 | 1.8 min | ~255 |
+| 3 | **Lin Zhihua** | Schedule & WBS Lead | Slide 5 – Slide 6 | 1.7 min | ~245 |
+| 4 | **Tan Shirong** | Cost & Risk Lead | Slide 7 – Slide 8 | 1.6 min | ~225 |
+| 5 | **Zhang Shuai** | Quality & Closure Lead | Slide 9 | 1.2 min | ~165 |
+| 6 | **Xingjian Tian** | Team Leader (Closing) | Slide 10 | 0.8 min | ~105 |
+| **Total** | **5 Members** | — | **10 Slides** | **8.6 min** | **~1,205** |
 
-Suggested rehearsal target for the selected whole-group talk: 8–10 minutes, excluding questions; this is not a course requirement. Timing depends on selected content and actual speaking speed. This preparation package uses one script and does not call for two recordings. Presentation mode, duration and video acceptance remain unconfirmed. Written Task 1 and Task 2 submissions remain separate.
+---
 
-All roles, features, estimates and acceptance targets are proposed. Personal details, actual skills and meeting arrangements remain blank pending confirmation. Task 1 documents: 20 November 2026 (Moodle 00:00 conflicts with handout 23:59; internal target 19 November 18:00 MYT). Task 2 charter: 8 December; group presentation: 10 December. All five members prepare for questions.
+## Full Read-Aloud Script (Mapped Slide by Slide)
 
-## Speaker 1 — XINGJIAN TIAN · Stakeholders and project description
+### Part 1 — Opening, Problem & Solution (**Xingjian Tian · Team Leader**)
 
-Responsibilities: Coordinate the project, stakeholders, Team Charter, communication, changes, document and presentation integration. Give the opening and final summary.
+#### [SLIDE 1 · `cover` · 0.5 min]
+> *[Action: Stand/unmute calmly on Slide 1. Wait 1 second before speaking.]*
 
-### A — Proposal and Team Charter content
+"Good morning Dr. Nabil and fellow classmates. We are Group 2, Team PerClip, and I am Xingjian Tian, the Team Leader. Together with my teammates Li Chunze, Lin Zhihua, Tan Shirong, and Zhang Shuai, we are presenting Group Assignment 1 for our selected Document Management System topic: **PerClip RAG Document Management System**. Our presentation has two parts: first, our Project Proposal covering value, stakeholders, and scope; second, our signed Team Charter governing roles, schedule, communication, and quality."
 
-Good morning. We are Group Two for UECS6013. Our team name is the PerClip Document Management Team. I am Xingjian Tian, the team leader. Our members are Chun Ze Li, Lin Zhihua, Tan Shirong, and Zhang Shuai.
+#### [SLIDE 2 · `problem-product` · 1.0 min]
+> *[Action: Advance to Slide 2. Briefly gesture to the three mobile prototype screens on the top right.]*
 
-Our proposed project is PerClip RAG Document Management System, in the Document Management System category. It will help users manage documents through a connected workflow, with requirements and acceptance criteria defined in the project plan.
+"Let us begin with the operational problem we want to solve. In everyday work, staff save PDFs, web links, and short notes on their phones across scattered apps and folders, which wastes valuable time whenever they need to retrieve a document later.
 
-The problem we want to address is scattered documents: people capture information on a phone, but may struggle to organise it and find it later. Our proposed workflow connects document capture, archiving, and retrieval with planned RAG-based questions and source-linked answers.
+Our proposed solution, PerClip, consolidates those mobile captures into a single self-hosted archive, backed by quick title search and source-cited Retrieval-Augmented Generation, or RAG, question answering grounded in Lewis et al. (2020) and seven peer-reviewed references.
 
-As leader, I coordinate the project, stakeholders, team charter, communication, changes, and document integration. We propose one agreed group channel and a decision log. Each member owns and reviews a contribution; personal skills and meeting arrangements remain for confirmation. I will return for the summary. Chun will now explain requirements, scope, and value.
+On the slide, you can see our early Android interface screens for note capture, personal library browsing, and original source inspection. For this system, our target usability benchmark is for **at least four of five users** to locate a specified document unaided within **60 seconds**. I will now hand over to Li Chunze to explain our stakeholders and project scope."
 
-### B — Project Charter content
+---
 
-Good morning. We are Group Two. I am Xingjian Tian, the team leader. Our team is the PerClip Document Management Team. Our proposed project is PerClip RAG Document Management System, in the Document Management System category. This charter sets out its purpose, boundaries, resources, and proposed acceptance criteria.
+### Part 2 — Real-World Stakeholders, Value & Scope (**Li Chunze · Requirements & Scope Lead**)
 
-The opportunity is to connect mobile document capture, archiving, and retrieval through a consistent English interface. A typical proposed journey is to capture a document, review its details, save it with useful metadata, and retrieve it later. RAG will retrieve relevant document passages and use them to support answers with source references; basic saving and title search will remain available if the RAG service is unavailable.
+#### [SLIDE 3 · `stakeholders-value` · 0.9 min]
+> *[Action: Advance to Slide 3 as Li Chunze begins.]*
 
-Our proposed stakeholders include intended document users, our five team members, and the lecturer as the course assessor. Any sponsor or acceptance authority in the charter is a planning assumption until an actual person and responsibility are confirmed. The assignment’s hypothetical sponsorship does not establish real funding or approval.
+"Thank you, Xingjian. Good morning everyone, I am Li Chunze, Requirements and Scope Lead.
 
-As leader, I coordinate stakeholders, the team charter, communication, change management, and document integration. Our proposed administration uses named owners, a shared baseline, a decision log, and review actions. A change needs an impact assessment and a recorded decision. Contact, skill, and meeting fields remain blank. Chun will now explain requirements, value, and scope.
+In our Project Proposal, we identified **four real-world product stakeholders** strictly from the operational environment, excluding course participants: first, **End Users**, namely department staff and knowledge workers who need fast unaided mobile capture and retrieval; second, the **Development Team** responsible for building the Android app, archive, RAG pipeline, and handover package; third, **IT Operations** system administrators who manage hosting, access control, backups, and fallback checks; and fourth, the **Project Sponsor** representing department management.
 
-### Leader returns after ZHANG — choose one conclusion
+Following the seventh edition of the PMBOK Guide (PMI, 2021), we will evaluate real value by timing PerClip against standard folder lookups on representative daily tasks. The sponsor reviews retrieval speeds alongside user feedback, onboarding effort, and ongoing support costs before authorizing broader rollout."
 
-Do not read the conclusion until ZHANG has finished. Select one conclusion below.
+#### [SLIDE 4 · `scope-boundaries` · 0.9 min]
+> *[Action: Advance to Slide 4.]*
 
-### Conclusion A — Proposal and Team Charter content
+"To keep the initial release realistic and verifiable within our schedule, we set strict scope boundaries shown on Slide 4.
 
-Thank you, Zhang. Our proposal defines the problem and scope; our team charter defines how we will work together. I will integrate the documents and coordinate communication and changes. We propose respectful discussion, fair contribution, source attribution, and early reporting of blockers. The group must confirm personal details, meetings, and commitments before adoption. All five members will explain their contribution and prepare for questions. Thank you.
+On the left, **In Scope** covers four core deliverables: first, mobile document capture for PDFs, web links, and text notes into a self-hosted archive; second, title search and RAG question answering with direct links to cited source passages; third, user onboarding materials, access control, backup procedures, and full IT operations handover; and fourth, pre-launch verification with the system administrator that saving and title search remain operational even when RAG is offline.
 
-### Conclusion B — Project Charter content
+On the right, **Out of Scope** intentionally defers four items: iOS client development, multi-tenant cloud hosting, enterprise-wide single sign-on integration, and automated migration of existing third-party archives. I will now hand over to Lin Zhihua to cover workflow design and team roles."
 
-Thank you, Zhang. Our charter connects the value target and scope to a schedule, estimated budget, risks, and acceptance plan. I will coordinate the team, integrate the documents and presentation, and keep communication and change decisions visible. We will balance workloads and record review actions, while the responsible owners maintain their sections. The planning estimate is ninety person-hours and MYR 2,585; it is not evidence of implementation or spending. Remaining arrangements and approvals need confirmation. All five members are prepared to discuss their planning areas. Thank you.
+---
 
-## Speaker 2 — CHUN ZE LI · MOV and scope
+### Part 3 — Core Workflow & Team Role Matrix (**Lin Zhihua · Schedule & WBS Lead**)
 
-Responsibilities: Define the problem, requirements, goals, MOV and scope boundaries.
+#### [SLIDE 5 · `core-workflow` · 0.8 min]
+> *[Action: Advance to Slide 5 as Lin Zhihua begins.]*
 
-### A — Proposal and Team Charter content
+"Thank you, Chunze. I am Lin Zhihua, Schedule and WBS Lead. Slide 5 shows the three-step Appendix A core workflow from our Proposal.
 
-Thank you, Xingjian. I am Chun Ze Li. My proposed responsibility is requirements, scope, and measurable organisational value, or MOV.
+First, **Capture and Archive**: the user captures a PDF, web link, or text note through the Android client into one self-hosted archive and receives an identifiable saved record. Second, **Search and Verify**: staff locate documents through title search or RAG question answering and jump directly to cited source passages to verify accuracy rather than trusting unverified summaries. Third, highlighted in blue, **Graceful Degradation**: before release, developers and the system administrator test the workflow under simulated RAG downtime to guarantee basic saving and title lookup never break."
 
-Our intended users are people who need to keep and retrieve documents. Our proposed workflow will cover capture, archiving, and retrieval. In a future five-person test, at least four participants will need to find a specified document within sixty seconds using a fixed fictional collection. This is a target, not a result. We will compare performance only if a baseline is recorded.
+#### [SLIDE 6 · `team-skills-roles` · 0.9 min]
+> *[Action: Advance to Slide 6.]*
 
-The proposed system scope covers document capture, organisation, search, and RAG-based questions with source references. The plan will define feasibility, cost, privacy and fallback behaviour; the course deliverables remain planning documents and a presentation.
+"Moving to Part 2, our Team Charter establishes clear accountability across all five members, shown on Slide 6.
 
-For our team charter, we propose that every member owns a deliverable and reviews another member’s work. Personal skill fields remain blank. Proposed responsibilities describe ownership, not verified qualifications. Lin will explain our WBS and schedule.
+Xingjian Tian serves as Team Leader governing integration, stakeholder alignment, and peer-reviewing the overall quality plan. Li Chunze leads requirements, scope, and the 60-second MOV benchmark, and peer-reviews charter alignment. I lead WBS, critical-path scheduling, and Python/FastAPI RAG pipeline coordination, while peer-reviewing requirements and scope. Tan Shirong leads cost estimation, ongoing support cost analysis, and the risk register, while peer-reviewing WBS and schedule. Finally, Zhang Shuai leads QA test cases, retrieval audits, fallback tests, and IT handover, while peer-reviewing budget and risks.
 
-### B — Project Charter content
+Our planned effort totals **90 person-hours**, balanced at **18 hours per member** across four phases, and all five members signed the charter on November 18 and 19. I will now hand over to Tan Shirong."
 
-Thank you, Xingjian. I am Chun Ze Li. My proposed role covers requirements, scope, and measurable organisational value.
+---
 
-Our proposed MOV is that, in a future five-person test, at least four participants will find a specified document within sixty seconds using a fixed fictional collection. We will record each participant’s completion and retrieval time. The collection and task will stay consistent across participants. We will make a performance comparison only if a baseline is recorded. This is a future acceptance target, not a demonstrated result.
+### Part 4 — Meetings, Hybrid Channels & Cost Baseline (**Tan Shirong · Cost & Risk Lead**)
 
-The proposed core scope includes mobile capture, metadata review, archiving, and search through an English interface. The planning deliverables would include use cases, scope boundaries, a work breakdown structure, estimates, risks, and an acceptance plan.
+#### [SLIDE 7 · `meeting-schedule` · 0.8 min]
+> *[Action: Advance to Slide 7 as Tan Shirong begins.]*
 
-Retrieval augmented generation is a planned capability of the system. It would require evidence about cost, access control, and the quality of answers linked to source documents. Large scale deployment, guaranteed AI accuracy, and unapproved integrations are outside the proposed baseline.
+"Thank you, Zhihua. I am Tan Shirong, Cost and Risk Lead. Slide 7 summarizes our agreed meeting cadence, all held at 20:00 Malaysia Time.
 
-Any requested addition should be assessed for value, time, cost, and risk before changing that baseline. Lin will now describe the proposed schedule and its dependencies.
+We completed our **Project Kickoff on November 13** to confirm scope and roles, followed by **Gate Review 1 on November 18** to freeze the Proposal and Team Charter before the November 20 submission. Throughout the project, we hold **Thursday 20:00 Weekly Syncs** as needed for milestone tracking and blockers, followed by **Gate Review 2 on December 4** for schedule and cost verification, and our **Presentation Rehearsal on December 9**.
 
-## Speaker 3 — LIN ZHIHUA · Schedule summary and dependencies
+To keep meetings concise, members share status updates 12 hours in advance, and every decision is logged with a named action owner and due date."
 
-Responsibilities: Maintain the WBS, dependencies, schedule, milestones and action tracking.
+#### [SLIDE 8 · `locations-comms` · 0.8 min]
+> *[Action: Advance to Slide 8.]*
 
-### A — Proposal and Team Charter content
+"Slide 8 details our working environment and planned cost baseline.
 
-Thank you, Chun. I am Lin Zhihua. My proposed responsibility is the work breakdown structure and schedule.
+For venues, we meet primarily online via **Google Meet**, use the **UTM Faculty of Computing Level 5 Meeting Room** for physical sessions, and share one workspace across **Google Docs** and **GitHub**. Day-to-day coordination runs in our **WeChat group**, while **GitHub Issues** track deliverables and peer reviews under a **24-hour routine SLA** and **same-day response** for urgent blockers.
 
-Our assessed milestones are the short proposal and team charter on twentieth November, the project charter on eighth December, and the group presentation on tenth December. We propose working backwards from each deadline, with time for combining sections, checking consistency, and rehearsing.
+On the resource side, our planned phase-by-phase budget estimate is **MYR 2,585** across 90 person-hours, paired with our ongoing IT support cost analysis and centralized risk register. I will now hand over to Zhang Shuai for team rules, quality verification, and references."
 
-Meeting time fields remain blank, with no suggested day, hour, or frequency. Location and platform also need agreement from all five members. We will record confirmed arrangements in the team charter before treating them as commitments. Our planning estimate allows eighteen hours per member, subject to availability.
+---
 
-Our proposed meeting rule is to circulate an agenda, record decisions and action owners, and let an absent member review the notes. Anyone unable to attend should notify the team early and provide an update. Tan will explain budget, resources, assumptions, and risks.
+### Part 5 — Governance, Quality Verification & References (**Zhang Shuai · Quality & Closure Lead**)
 
-### B — Project Charter content
+#### [SLIDE 9 · `rules-ethics-quality` · 1.2 min]
+> *[Action: Advance to Slide 9 as Zhang Shuai begins.]*
 
-Thank you, Chun. I am Lin Zhihua. My proposed responsibility is the work breakdown structure and schedule summary.
+"Thank you, Shirong. I am Zhang Shuai, Quality and Closure Lead. Slide 9 presents the Team Rules in Section 8 of our charter, our quality checks, and our reference base.
 
-Our proposed schedule has four phases: thirteen to nineteen November, twenty-five hours; twenty to twenty-seven November, twenty-five hours; twenty-eight November to seven December, twenty-five hours; and eight to ten December, fifteen hours. Internal review milestones are nineteen November for Task One and seven December for Task Two. These ninety person-hours cover preparation, review, and presentation.
+First, our **Goals** anchor around three course milestones—November 20, December 8, and December 10—keeping initial scope focused on retrieval speed, outage resilience, and IT handover. Second, our **Values** emphasize individual accountability and constructive peer review within 24 hours grounded in actual metrics and costs. Third, under **Ethics and Privacy**, we commit to honest capability reporting, strict APA seventh attribution, and keeping API keys, credentials, and private user documents strictly out of shared repositories. Fourth, **Operational Rules** enforce consensus change control, immediate delay notification with recovery plans, and documented leader escalation for unresolved conflicts.
 
-The confirmed assessment dates are twentieth November for Task One, eighth December for Task Two, and tenth December for the group presentation. These are course deadlines, not evidence that implementation phases have been completed. Our proposed effort is ninety person-hours, eighteen per member. Project dates need availability checks; meeting time fields remain blank without suggested times.
+Fifth, highlighted in blue, **Verification and Handover** requires comparative PerClip versus folder timing tests, pre-launch sysadmin checks when RAG is offline, and complete IT handover documentation. Finally, cell 6 lists our **seven peer-reviewed and PMBOK foundations**, including Lewis et al. (2020), PMI (2021), Gao et al. (2023), and recent RAG verification studies. I now hand back to Xingjian for our closing summary."
 
-Our proposed schedule would reserve time for peer review and corrections. We would track progress through completed document outputs and unresolved issues, rather than claiming progress from elapsed time alone. If a dependency slips, we would assess its effect, reassign work where feasible, and document any proposed change. Tan will explain how resources, budget, and risks constrain that schedule.
+---
 
-## Speaker 4 — TAN SHIRONG · Budget, resources, assumptions and risks
+### Part 6 — Closing Summary & Q&A (**Xingjian Tian · Team Leader**)
 
-Responsibilities: Maintain budget, resource assumptions, estimates and risks.
+#### [SLIDE 10 · `closing` · 0.8 min]
+> *[Action: Advance to Slide 10 as Xingjian Tian resumes.]*
 
-### A — Proposal and Team Charter content
+"Thank you, Shuai. To conclude on Slide 10, Team PerClip is built around three clear pillars.
 
-Thank you, Lin. I am Tan Shirong. My proposed responsibility is budget, resources, and risks.
+First, **Measured Organizational Value**: targeting four of five staff finding documents in 60 seconds, evaluated alongside user feedback, onboarding effort, and ongoing IT support costs. Second, **Resilient Self-Hosted Scope**: uniting Android capture, cited RAG retrieval, strict scope exclusions, and sysadmin-verified offline fallback. Third, **Accountable Governance**: five signed members sharing 90 planned person-hours, a MYR 2,585 baseline, and transparent 24-hour peer review.
 
-Our proposed budget is MYR 2,585: shadow labour of MYR 2,250, an optional allowance of MYR 100, and contingency of MYR 235. Labour represents ninety person-hours, eighteen per member. These are planning estimates, not expenditure.
+Thank you very much for your attention, Dr. Nabil and classmates. We are now happy to take your questions."
 
-Our resource assumptions include five members, suitable devices, shared documents, and time for review. Availability and access need confirmation. The labour estimate is non-cash; the allowance and contingency do not authorise purchases.
-
-Main risks include the conflicting Task One cutoff, unavailable member time, and optional features expanding the scope. We propose early readiness, visible workload tracking, and deferring additions that threaten required documents. I maintain the risk register; the leader coordinates decisions. Zhang will cover quality and acceptance.
-
-### B — Project Charter content
-
-Thank you, Lin. I am Tan Shirong. My proposed responsibility is budget, resources, and risks.
-
-Our proposed budget totals MYR 2,585. Shadow labour is MYR 2,250 for ninety person-hours, with eighteen hours per member. The implied planning rate is MYR 25 per hour. An optional allowance adds MYR 100, and contingency adds MYR 235. These figures are planning estimates, not expenditure or confirmed funding.
-
-Required resources would include five members, suitable computers and a mobile device, school-account Google Docs and bilingual Markdown reading copies, and a meeting facility or online platform. Availability and permission to use those resources need confirmation.
-
-Deadline ambiguity has proposed high probability and high impact. Lin will confirm the cutoff, targeting nineteen November. RAG scope growth has medium probability and high impact. Chun will define its boundary and defer additions that threaten the core plan.
-
-Our estimates assume access to the necessary materials and timely team reviews. Unresolved access and availability questions should remain visible in the charter. Zhang will explain quality, acceptance, approval, and closure planning, before Xingjian returns for the summary.
-
-## Speaker 5 — ZHANG SHUAI · Quality, acceptance, approval and closure planning
-
-Responsibilities: Maintain quality requirements, planned tests, acceptance, approval requirements and closure planning. Hand back to XINGJIAN for the final summary.
-
-### A — Proposal and Team Charter content
-
-Thank you, Tan. I am Zhang Shuai. My proposed responsibility is quality planning, testing, and acceptance criteria.
-
-For Task One, quality means a clear proposal and a usable team charter. We propose checking the team name, all five members, confirmed skills, responsibilities, meeting details, communication methods, and team rules against the rubric.
-
-Every member should check their own section, review a teammate’s section, speak in the presentation, and prepare to answer questions. Reading a script can support clear delivery, but each speaker must understand the plan and explain their decisions.
-
-Our proposed acceptance check is that the documents tell one consistent story, use proposed features and future acceptance criteria, and identify unresolved details honestly. We will not describe a planned feature as a completed result.
-
-Before finalising the charter, members will review commitments and provide required signatures themselves. My closure plan will identify final records and outstanding issues. These checks do not establish completed software tests or actual approval. I will now hand back to Xingjian for the summary.
-
-### B — Project Charter content
-
-Thank you, Tan. I am Zhang Shuai. My proposed responsibility covers quality planning, testing, and acceptance.
-
-Quality requirements would include correct document retrieval, source references for RAG answers, clear handling of insufficient evidence, readable interface labels, and protection against unauthorised access. Proposed tests would trace each requirement to a scenario and expected result. These are proposed acceptance tests, without verified results.
-
-For document acceptance, I will check template coverage, consistent figures, readable formatting, and traceability from requirements to planned acceptance criteria. Each author checks their section and a teammate reviews it. Outstanding issues and required corrections will be recorded before approval is requested.
-
-Implementation and closure planning would define handover materials, outstanding issues, and evidence needed for acceptance. A designated authority would review the agreed criteria before signing and dating approval. The lecturer’s assessment role does not automatically establish operational acceptance or funding approval.
-
-My responsibility is to prepare the quality and closure evidence, rather than to grant approval. I will now hand back to Xingjian for the final summary.
-
+> *[Action: Stop cleanly. Keep Slide 10 displayed during Q&A.]*

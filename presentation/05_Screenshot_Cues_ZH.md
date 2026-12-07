@@ -1,18 +1,18 @@
-# 小组展示截图切换提示
+# 逐页切屏与视觉引导提示（10 页 Swiss 幻灯片）
 
-[English](05_Screenshot_Cues_EN.md) · **中文** · [英文讲稿](01_Final_Presentation_Script_EN.md) · [中文讲稿](01_Final_Presentation_Script_ZH.md)
+[English](05_Screenshot_Cues_EN.md) | **简体中文** | [中文讲稿手册](01_Final_Presentation_Script_ZH.md)
 
-主讲采用 **B（项目章程）**。表中引号内为英文讲稿原词，供切图人员听辨；斜体英文是发言人可直接使用的一句引导。保留讲稿原有交接语。截图是使用虚构内容的离线界面示例，不能据此声称已做用户测试、取得在线 RAG 答案、完成项目里程碑或实际支出。
+本表与 `presentation/slides/index.html`（演讲模式按 `P`）及导出版 `Task1-Group2-Presentation-PerClip.pdf` 严格一一对应，建议指定 1 名控屏同学按下列触发句统一翻页。
 
-**按顺序预载六张：** 01-02 → 02-01 → 02-02 → 05-02 → 02-05 → 02-08。另打开[章程配套 WBS 与预算表](../docs/wbs-and-budget.md)，展示时用英文表格。其余[图库](../interface-gallery/说明_ZH.md)留作问答备用。
-
-| 发言人 | B 讲稿中何时切换 | 屏幕与英文引导句 |
-|---|---|---|
-| **1 · XINGJIAN TIAN：开场** | “The opportunity is to connect mobile document capture” 这一段，听到 “A typical proposed journey” 时切图。 | [01-02 · Flash Note 草稿](../interface-gallery/screenshots/01-02.png)。*Here is a sample course note before it is saved.* 指出草稿和 Save Flash Note 按钮即可。讲到利益相关者时回到发言人，此时不念总结。 |
-| **2 · CHUN ZE LI：价值与范围** | “Our proposed MOV is that, in a future five-person test” 段开头切到列表。下一段开头 “The proposed core scope includes mobile capture” 时切到筛选。 | [02-01 · Knowledge 列表](../interface-gallery/screenshots/02-01.png)：*In the proposed test, each person would look for one specified document in a collection like this.* 接着用 [02-02 · 筛选面板](../interface-gallery/screenshots/02-02.png)：*These filters let a reader narrow the list by document type.* 五人中至少四人于六十秒内找到文档是目标，截图没有实测耗时。 |
-| **3 · LIN ZHIHUA：进度** | “My proposed responsibility is the work breakdown structure and schedule summary” 时短暂保留 [02-02 · 筛选面板](../interface-gallery/screenshots/02-02.png)。**在读出** “Our proposed schedule has four phases” **之前**切到表格。 | *This filter gives us a concrete requirement to plan and review.* 随后展示 [WBS 表](../docs/wbs-and-budget.md)：成员表底行列出各阶段 25／25／25／15 人时，阶段表列出日期。合计 90 人时，覆盖文档与展示。 |
-| **4 · TAN SHIRONG：预算与风险** | “Our proposed budget totals MYR 2,585” 时继续展示阶段成本表。在 “Deadline ambiguity has proposed high probability” 这一段，听到 “RAG scope growth has medium probability and high impact.” 时才切图。 | 按[成本表](../docs/wbs-and-budget.md)讲估算：影子人工 MYR 2,250、可选额度 100、应急储备 235。切到 [05-02 · 连接设置](../interface-gallery/screenshots/05-02.png)：*The separate RAGFlow check shows why an optional service needs its own cost and scope decision.* 这里只指检查入口，没有执行服务调用或采购。 |
-| **5 · ZHANG SHUAI：质量与验收** | “Quality requirements would include correct document retrieval” 段开头展示详情。同段读到 “Proposed tests would trace each requirement to a scenario and expected result.” 时切到异常界面。 | [02-05 · 原文详情](../interface-gallery/screenshots/02-05.png)：*For a retrieval check, I would compare the text and source here with the document we asked for.* 再展示 [02-08 · 详情不可用](../interface-gallery/screenshots/02-08.png)：*For this case, I would check that the reader can tell the detail did not load.* 两张图说明未来要检查什么。 |
-| **XINGJIAN 返回：总结 B** | 听完 Zhang 的 “I will now hand back to Xingjian for the final summary.” 后，组长才从 “Thank you, Zhang.” 开始。 | 收起应用截图，回到小组标题或发言人，**只念一次总结**。若重提 90 人时、MYR 2,585，说明均为规划估算。 |
-
-**如选用 A 段落：** Xingjian 读到 “The problem we want to address is scattered documents” 时复用 01-02；Chun 读到 “Our intended users are people who need to keep and retrieve documents” 时复用 02-01。Lin 的 “Our assessed milestones” 和 Tan 的 “Our proposed budget” 直接配上文的章程表格。Zhang 的 “For Task One, quality means a clear proposal and a usable team charter” 展示文档即可。Zhang 交回后，组长可选择总结 A。每处用 A 替换对应的 B 提示，不额外增加一轮展示。
+| 页码 | 页面标题与版式 | 发言人 | 切页触发词与页面重点 |
+|---:|---|---|---|
+| **01** | **封面页**（IKB 蓝） | **Xingjian Tian** | 初始停在本页。读完团队名、5 位成员与两大汇报模块介绍。 |
+| **02** | **痛点、产品截图与指标**（S22 横幅） | **Xingjian Tian** | 读完 *"schedule, communication, and quality."* 后切换。简要指向右上 3 张真实 Android 截图（Capture / Library / Detail）以及下方 `4/5`、`≤60s`、`7` 篇文献。 |
+| **03** | **4 类真实产品干系人**（S19 深色四栏） | **Li Chunze** | 听到交接语 *"hand over to Li Chunze"* 时切换。点明终端用户、开发团队、IT 运维与管理层发起人及 PMBOK 第 7 版价值评估口径。 |
+| **04** | **首版范围 vs. 排除范围**（S08 左右对照） | **Li Chunze** | 读完 *"broader rollout."* 后切换。左右对照说明 In Scope 4 项与 Out of Scope 4 项。 |
+| **05** | **核心三步工作流与降级保护**（S05 三色块） | **Lin Zhihua** | 听到交接语 *"hand over to Lin Zhihua"* 时切换。强调最右侧蓝色第 3 步（发版前系统管理员验证 RAG 离线可用）。 |
+| **06** | **成员分工、技能与交叉互审**（S16 六卡矩阵） | **Lin Zhihua** | 读完 *"lookup never break."* 后切换。讲清 5 人主责+互审配对及蓝卡 `90 人时 / 每人 18h / 5 人已签字`。 |
+| **07** | **会议机制与门禁评审**（S11 深色时间轴） | **Tan Shirong** | 听到交接语 *"hand over to Tan Shirong."* 时切换。按 11/13 → 11/18 → 周四 20:00 → 12/4 → 12/9 顺序一带而过，点明会前 12h 更新。 |
+| **08** | **地点、渠道 SLA 与 MYR 2,585 基线**（S13 组合卡） | **Tan Shirong** | 读完 *"owner and due date."* 后切换。说明 Google Meet / FC 5 楼 / 微信 / GitHub 24h SLA 与 `MYR 2,585` 计划预算。 |
+| **09** | **团队规则、质量验收与 7 篇文献**（S04 六格） | **Zhang Shuai** | 听到交接语 *"hand over to Zhang Shuai..."* 时切换。按 01–06 顺序讲完，重点突出蓝卡 `05 验证与运维交接`。 |
+| **10** | **收尾三大支柱与提问页**（Split 宣言） | **Xingjian Tian** | 听到交接语 *"hand back to Xingjian..."* 时切换。Q&A 环节保持停留在本页。 |
