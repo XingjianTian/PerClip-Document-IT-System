@@ -1666,16 +1666,183 @@
     .grid-12{grid-template-columns:repeat(6,1fr)}
   }
 
-  /* ============ PerClip Deck Refinements & Print PDF Support ============ */
-  .sub-card{border-radius:0}
-  .slide.dark .timeline-h .th-node .dot{background:var(--paper);border-radius:0;width:10px;height:10px}
+  /* ============ Classroom Scale, Speaker Ownership Badges, Chapters & Print ============ */
+  .canvas-card{padding:4.2vh 5vw 6.6vh}
+  .canvas-card .chrome-min{margin-bottom:2vh;align-items:center}
+  .canvas-card .chrome-min.tight{margin-bottom:2vh}
+  .chrome-right{display:flex;align-items:center;gap:1.1vw;margin-left:auto}
+  .speaker-badge{
+    display:inline-flex;align-items:center;gap:.5em;
+    padding:5px 13px;border-radius:0;
+    font-family:var(--mono);font-size:max(min(15px,2.08vh),min(.95vw,1.69vh));
+    font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--accent);color:var(--accent-on);line-height:1.25;
+  }
+  .slide.dark .speaker-badge{background:var(--paper);color:var(--ink)}
+  .slide.accent .speaker-badge,
+  .half.b-accent .speaker-badge{background:var(--accent-on);color:var(--accent)}
+  .slide-num-pill{
+    font-family:var(--mono);font-size:max(min(15px,2.08vh),min(.92vw,1.64vh));
+    font-weight:600;letter-spacing:.14em;opacity:.82
+  }
+  .part-kicker{
+    font-family:var(--mono);font-size:max(min(15px,2.08vh),min(.92vw,1.64vh));
+    font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text-secondary)
+  }
+  .slide.dark .part-kicker{color:rgba(var(--paper-rgb),.78)}
+  .slide.accent .part-kicker,.half.b-accent .part-kicker{color:rgba(var(--accent-on-rgb),.88)}
+
+  .sub-card{border-radius:0;padding:2.2vh 1.5vw 1.8vh;gap:1vh}
+  .sub-card .ttl{
+    font-size:max(min(24px,3.33vh),min(1.65vw,2.93vh));
+    font-weight:600;line-height:1.15;letter-spacing:-.015em;margin-bottom:.2vh
+  }
+  .sub-card .desc{
+    font-size:max(min(19px,2.64vh),min(1.18vw,2.1vh));
+    line-height:1.45;opacity:.92;margin-top:0;font-weight:400
+  }
+  .sub-card .nb-corner{position:static;top:auto;right:auto;font-size:max(min(14px,1.944vh),.86vw);font-weight:700;opacity:.78;margin-bottom:.2vh}
+
+  .card-foot{
+    margin-top:auto;padding-top:1.1vh;
+    border-top:1px solid rgba(127,127,127,.28);
+    font-family:var(--mono);font-size:max(min(14px,1.944vh),.82vw);
+    font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-ink);line-height:1.3
+  }
+  .slide.dark .card-foot{border-top-color:rgba(var(--paper-rgb),.24);color:var(--accent-ink-inverse)}
+  .sub-card.accent .card-foot,.card-accent .card-foot{
+    border-top-color:rgba(var(--accent-on-rgb),.36);color:var(--accent-on)
+  }
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:.2vh 0}
+  .skill-chip{
+    font-family:var(--mono);font-size:min(14px,1.94vh);font-weight:600;
+    letter-spacing:.04em;padding:4px 9px;background:var(--paper);
+    color:var(--ink);border:1px solid rgba(10,10,10,.2);border-radius:0;
+    line-height:1.2
+  }
+  .card-copy{
+    font-family:var(--sans);font-size:max(min(19.5px,2.7vh),min(1.22vw,2.17vh));
+    line-height:1.46;font-weight:400;opacity:.92
+  }
+  .card-copy-lg{
+    font-family:var(--sans);font-size:max(min(21px,2.92vh),min(1.32vw,2.35vh));
+    line-height:1.48;font-weight:400;opacity:.92
+  }
+  .card-ttl-lg{
+    font-family:var(--sans);font-weight:500;
+    font-size:max(min(25px,3.47vh),min(1.75vw,3.1vh));
+    line-height:1.15;letter-spacing:-.02em
+  }
+
+  /* Cover 5-member agenda strip */
+  .agenda-strip{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    border-top:1px solid rgba(var(--accent-on-rgb),.3);
+    border-bottom:1px solid rgba(var(--accent-on-rgb),.3);
+    padding:1.4vh 0;gap:1.2vw
+  }
+  .agenda-item{display:flex;flex-direction:column;gap:.4vh;min-width:0}
+  .agenda-item .ag-s{
+    font-family:var(--mono);font-size:min(14px,1.94vh);font-weight:600;
+    letter-spacing:.14em;color:rgba(var(--accent-on-rgb),.75)
+  }
+  .agenda-item .ag-n{
+    font-family:var(--sans);font-size:max(min(18px,2.5vh),1.15vw);
+    font-weight:500;color:var(--accent-on);line-height:1.2
+  }
+
+  /* Duo Scope readable bullets & bottom bar */
+  .duo-compare .col-desc{
+    font-size:max(min(19px,2.64vh),1.18vw);line-height:1.45;
+    opacity:.86;max-width:none
+  }
+  .duo-compare .col-list{
+    margin-top:1.4vh;padding-top:1.8vh;gap:1.5vh
+  }
+  .duo-compare .col-list li{
+    font-size:max(min(19.5px,2.71vh),1.22vw);line-height:1.42
+  }
+  .scope-footer{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;
+    border-top:2px solid var(--ink);padding-top:1.6vh
+  }
+  .scope-footer-cell{display:flex;align-items:baseline;justify-content:space-between;gap:1vw}
+  .scope-footer-cell .lbl{font-family:var(--mono);font-size:min(14px,1.94vh);font-weight:600;letter-spacing:.14em;color:var(--text-secondary)}
+  .scope-footer-cell .val{font-family:var(--sans);font-size:max(min(20px,2.78vh),1.28vw);font-weight:600;color:var(--ink)}
+
+  /* Slide 5 Workflow blocks with 21:9 visuals */
+  .stack-row{margin-top:0;gap:1.6vw}
+  .stack-block{padding:2.2vh 1.5vw 1.8vh;gap:1.2vh}
+  .stack-block .layer-nb{font-size:min(15px,2.08vh);font-weight:700;opacity:.78;margin-bottom:0}
+  .stack-block .layer-ttl{font-size:max(min(25px,3.47vh),1.72vw);font-weight:600;margin-top:.4vh}
+  .stack-block .layer-desc{font-size:max(min(19px,2.64vh),1.16vw);line-height:1.42;opacity:.92;margin-top:0}
+  .stack-block .layer-tag{margin-top:auto;padding-top:1.1vh;font-size:min(14px,1.94vh);font-weight:600;opacity:.85}
+
+  /* Slide 7 Timeline enlarged typography + Governance KPI strip */
+  .timeline-h{flex:0 0 42vh}
+  .timeline-h .th-node .dot{border-radius:0;width:12px;height:12px;background:var(--paper)}
   .slide.dark .timeline-h .th-node.accent .dot{background:var(--accent-ink-inverse)}
-  .slide.dark .timeline-h .th-node .name{color:var(--paper)}
-  .slide.dark .timeline-h .th-node .desc{color:rgba(var(--paper-rgb),.78)}
-  .slide.dark .timeline-h .th-node.accent .yr,
+  .timeline-h .th-node .label{width:18.6vw;gap:.6vh}
+  .timeline-h .th-node .yr{font-size:max(min(15px,2.08vh),.9vw);font-weight:600;letter-spacing:.1em;color:rgba(var(--paper-rgb),.78)}
+  .slide.dark .timeline-h .th-node.accent .yr{color:var(--accent-ink-inverse)}
+  .timeline-h .th-node .name{font-size:max(min(24px,3.33vh),1.58vw);font-weight:600;color:var(--paper);line-height:1.15}
   .slide.dark .timeline-h .th-node.accent .name{color:var(--accent-ink-inverse)}
-  .timeline-h .th-node .dot{border-radius:0;width:10px;height:10px}
-  .timeline-h .th-node .label{width:17.2vw}
+  .timeline-h .th-node .desc{font-size:max(min(18px,2.5vh),1.12vw);line-height:1.38;color:rgba(var(--paper-rgb),.88);font-weight:400}
+  .gov-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;
+    border-top:1px solid rgba(var(--paper-rgb),.26);padding-top:2vh
+  }
+  .gov-cell{
+    background:rgba(var(--paper-rgb),.06);padding:1.8vh 1.5vw;
+    border-top:2px solid var(--accent-ink-inverse);display:flex;flex-direction:column;gap:.6vh
+  }
+  .gov-cell .g-lbl{font-family:var(--mono);font-size:min(14px,1.94vh);font-weight:600;letter-spacing:.14em;color:var(--accent-ink-inverse)}
+  .gov-cell .g-val{font-family:var(--sans);font-size:max(min(24px,3.33vh),1.6vw);font-weight:600;color:var(--paper);line-height:1.15}
+  .gov-cell .g-sub{font-family:var(--sans);font-size:max(min(18px,2.5vh),1.08vw);color:rgba(var(--paper-rgb),.82);line-height:1.38}
+
+  /* Slide 8 Forces split (moved to CSS class for zero validator warning) */
+  .forces-split{display:grid;grid-template-columns:5fr 11fr;gap:2.2vw;min-height:0;align-items:stretch}
+
+  /* ============ Interactive Web-Only Chapter Dock & Speaker Handover Curtain ============ */
+  #chapter-dock{
+    position:fixed;left:2.5vw;bottom:1.8vh;z-index:35;
+    display:flex;align-items:center;gap:4px
+  }
+  .ch-btn{
+    appearance:none;border:1px solid rgba(10,10,10,.22);border-radius:0;
+    background:rgba(250,250,248,.9);color:var(--ink);
+    font-family:var(--mono);font-size:min(13px,1.8vh);font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;cursor:pointer;transition:all .18s ease;white-space:nowrap
+  }
+  .ch-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .ch-btn.is-active{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+  body.dark-bg .ch-btn{background:rgba(24,24,24,.88);border-color:rgba(250,250,248,.28);color:var(--paper)}
+  body.dark-bg .ch-btn.is-active{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+  body.accent-bg .ch-btn{background:rgba(0,29,107,.75);border-color:rgba(255,255,255,.35);color:var(--accent-on)}
+  body.accent-bg .ch-btn.is-active{background:var(--accent-on);border-color:var(--accent-on);color:var(--accent)}
+
+  #speaker-curtain{
+    position:fixed;inset:0;z-index:65;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:7vh 6vw;background:var(--accent);color:var(--accent-on);
+    opacity:0;pointer-events:none;transition:opacity .24s ease;
+    cursor:pointer
+  }
+  #speaker-curtain.is-visible{opacity:1;pointer-events:auto}
+  .sc-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:max(15px,1.05vw);font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+  .sc-mid{display:flex;flex-direction:column;gap:2.2vh;max-width:78vw}
+  .sc-part{display:inline-block;align-self:flex-start;padding:6px 14px;background:var(--accent-on);color:var(--accent);font-family:var(--mono);font-size:max(16px,1.15vw);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .sc-name{font-family:var(--sans);font-weight:200;font-size:min(9.2vw,16vh);line-height:.95;letter-spacing:-.04em;color:var(--accent-on)}
+  .sc-role{font-family:var(--sans);font-weight:400;font-size:min(2.6vw,4.6vh);line-height:1.25;color:rgba(var(--accent-on-rgb),.92)}
+  .sc-bot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(var(--accent-on-rgb),.3);padding-top:2vh;font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+
+  body.ppt-presenter #chapter-dock,body.ppt-preview #chapter-dock,body.ppt-audience #chapter-dock,
+  body.ppt-presenter #speaker-curtain,body.ppt-preview #speaker-curtain,body.ppt-audience #speaker-curtain,
+  body.low-power #speaker-curtain{display:none!important}
 
   @page{size:16in 9in;margin:0}
   @media print{
@@ -1689,7 +1856,7 @@
       width:16in!important;height:auto!important;overflow:visible!important;
       margin:0!important;padding:0!important;background:var(--paper)!important;
     }
-    canvas.bg,#nav,#hint,#ppt-presenter,#ppt-audience-ink,#ppt-audience-cover,#overview,#ppt-overview{
+    canvas.bg,#nav,#hint,#chapter-dock,#speaker-curtain,#ppt-presenter,#ppt-audience-ink,#ppt-audience-cover,#overview,#ppt-overview{
       display:none!important;
     }
     #deck{
@@ -1748,6 +1915,7 @@
 <canvas id="bg-grid" class="bg"></canvas>
 <div id="hint" role="toolbar" aria-label="快捷控制">
   <span>← → 翻页</span><span class="ppt-sep">·</span>
+  <button id="ppt-chapter-btn" type="button"><span class="ppt-key">C</span>章节卡</button><span class="ppt-sep">·</span>
   <button id="ppt-low-power-btn" type="button"><span class="ppt-key">B</span><span class="ppt-low-power-label">静态</span></button><span class="ppt-sep">·</span>
   <button id="ppt-overview-btn" type="button"><span class="ppt-key">ESC</span>总览</button><span class="ppt-sep">·</span>
   <button id="ppt-presenter-btn" type="button"><span class="ppt-key">P</span>演讲模式</button>
@@ -1765,20 +1933,30 @@
   <div class="canvas-card">
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
-      <div class="l">UECS6013 · IT PROJECT MANAGEMENT · GA #1</div>
-      <div class="r">GROUP 2 · TEAM PERCLIP · 01 / 10</div>
+      <div class="l"><span class="part-kicker">UECS6013 · IT PROJECT MANAGEMENT · GA #1</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">PART 01 · SPEAKER 01: XINGJIAN TIAN</span>
+        <span class="slide-num-pill">01 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.6vh">
-      <div data-anim="kicker" class="t-meta" style="color:rgba(var(--accent-on-rgb),.82);letter-spacing:.22em">PROJECT PROPOSAL &amp; TEAM CHARTER · DOCUMENT MANAGEMENT SYSTEM</div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2vh">
+      <div data-anim="kicker" class="t-meta" style="color:rgba(var(--accent-on-rgb),.88);font-size:min(16px,2.22vh);font-weight:600;letter-spacing:.2em">PROJECT PROPOSAL &amp; TEAM CHARTER · GROUP 2 — TEAM PERCLIP</div>
 
-      <h1 data-anim="title" style="align-self:center;font-family:var(--sans);font-weight:200;font-size:min(6.0vw,10.6vh);line-height:1.02;letter-spacing:-.03em;color:var(--accent-on)">PerClip RAG<br/>Document <span style="font-style:italic;font-weight:300">Management System</span></h1>
+      <h1 data-anim="title" style="align-self:center;font-family:var(--sans);font-weight:200;font-size:min(6.4vw,11.2vh);line-height:.98;letter-spacing:-.03em;color:var(--accent-on)">PerClip RAG<br/>Document <span style="font-style:italic;font-weight:300">Management System</span></h1>
 
-      <div data-anim="bottom" style="display:grid;grid-template-rows:auto auto;gap:1.8vh;border-top:1px solid rgba(var(--accent-on-rgb),.26);padding-top:2.2vh">
-        <div data-anim="lead" class="lead" style="max-width:64ch;color:rgba(var(--accent-on-rgb),.92);font-weight:400">Xingjian Tian (Leader) · Li Chunze · Lin Zhihua · Tan Shirong · Zhang Shuai</div>
-        <div style="display:flex;justify-content:space-between;align-items:end;gap:2vw">
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.72)">CHECKED BY DR. NABIL HASAN SALEH · FACULTY OF COMPUTING, UTM</div>
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.72)">5 MEMBERS · ≤ 10 MIN BRIEFING</div>
+      <div data-anim="bottom" style="display:flex;flex-direction:column;gap:1.6vh">
+        <div class="agenda-strip">
+          <div class="agenda-item"><span class="ag-s">SLIDES 01–02</span><span class="ag-n">Xingjian Tian</span></div>
+          <div class="agenda-item"><span class="ag-s">SLIDES 03–04</span><span class="ag-n">Li Chunze</span></div>
+          <div class="agenda-item"><span class="ag-s">SLIDES 05–06</span><span class="ag-n">Lin Zhihua</span></div>
+          <div class="agenda-item"><span class="ag-s">SLIDES 07–08</span><span class="ag-n">Tan Shirong</span></div>
+          <div class="agenda-item"><span class="ag-s">SLIDE 09</span><span class="ag-n">Zhang Shuai</span></div>
+          <div class="agenda-item"><span class="ag-s">SLIDE 10</span><span class="ag-n">Closing · Q&amp;A</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:2vw">
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.8);font-size:14px">CHECKED BY DR. NABIL HASAN SALEH · FACULTY OF COMPUTING, UTM</div>
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.8);font-size:14px">5 MEMBERS · STRICTLY &le; 10 MIN</div>
         </div>
       </div>
     </div>
@@ -1788,46 +1966,49 @@
 <!-- Slide 02 · Product & Problem Hero · S22 -->
 <section class="slide light" data-layout="S22" data-animate="image-hero" data-slide-id="problem-product">
   <div class="canvas-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden">
-    <div class="chrome-min" style="padding:4.4vh 5vw 2.2vh;margin-bottom:0;background:var(--paper);flex:0 0 auto">
-      <div class="l">PROPOSAL · PROBLEM &amp; SOLUTION</div>
-      <div class="r">02 / 10</div>
+    <div class="chrome-min" style="padding:3.4vh 5vw 1.6vh;margin-bottom:0;background:var(--paper);flex:0 0 auto">
+      <div class="l"><span class="part-kicker">PART 01 · PROPOSAL · PROBLEM &amp; SOLUTION</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 01 · XINGJIAN TIAN</span>
+        <span class="slide-num-pill">02 / 10</span>
+      </div>
     </div>
-    <div data-anim="img" style="position:relative;flex:0 0 54.5%;overflow:hidden;background:var(--grey-1)">
+    <div data-anim="img" style="position:relative;flex:0 0 51%;overflow:hidden;background:var(--grey-1)">
       <img src="images/02-perclip-prototype-21x9.png" data-image-slot="s22-hero-21x9" alt="PerClip Android screens showing Flash Note capture, personal library list, and original content detail" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center">
-      <div data-anim="title-block" style="position:absolute;left:5vw;top:7vh;background:var(--paper);padding:2.8vh 2.8vw;max-width:35vw">
-        <div style="font-family:var(--sans);font-weight:200;font-size:min(4vw,7vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">
+      <div data-anim="title-block" style="position:absolute;left:5vw;top:6.5vh;background:var(--paper);padding:2.6vh 2.6vw;max-width:35vw">
+        <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">
           Scattered Files.<br>Unified Recall.
         </div>
       </div>
     </div>
-    <div data-anim="kpi" class="image-hero-body" style="padding:4.2vh 5vw 7vh;align-content:center">
-      <div style="display:flex;flex-direction:column;gap:1.4vh;max-width:52ch">
-        <div class="t-cat accent">WHY PERCLIP MATTERS</div>
-        <div style="font-family:var(--sans);font-size:max(min(18px,2.5vh),min(1.18vw,2.1vh));line-height:1.5;font-weight:400;color:var(--text-primary)">
-          Staff save PDFs, web links, and field notes across disconnected phone folders, wasting daily lookup time. PerClip unifies captures in a self-hosted archive with title search and source-cited RAG QA (Lewis et al., 2020).
+    <div data-anim="kpi" class="image-hero-body" style="padding:3.2vh 5vw 6vh;align-content:center">
+      <div style="display:flex;flex-direction:column;gap:1.2vh;max-width:52ch">
+        <div class="t-cat accent" style="font-size:15px">WHY PERCLIP MATTERS</div>
+        <div style="font-family:var(--sans);font-size:max(min(21px,2.9vh),min(1.32vw,2.35vh));line-height:1.45;font-weight:400;color:var(--text-primary)">
+          Staff save PDFs, links, and notes across disconnected mobile folders. PerClip unifies captures into one self-hosted archive with title search and source-cited RAG QA (Lewis et al., 2020).
         </div>
       </div>
-      <div class="image-hero-stats" style="gap:3vw;align-items:stretch">
-        <div style="display:flex;flex-direction:column;gap:.8vh">
-          <div style="height:1px;background:var(--ink)"></div>
-          <div class="t-meta">TARGET USABILITY</div>
-          <div style="font-family:var(--sans);font-weight:200;font-size:min(4vw,7vh);line-height:.95;letter-spacing:-.04em">4 / 5</div>
+      <div class="image-hero-stats" style="gap:2.4vw;align-items:stretch">
+        <div style="display:flex;flex-direction:column;gap:.6vh">
+          <div style="height:2px;background:var(--ink)"></div>
+          <div class="t-meta" style="font-size:14px;font-weight:600">TARGET USABILITY</div>
+          <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.95;letter-spacing:-.04em">4 / 5</div>
           <div style="height:1px;background:var(--border-subtle);margin-top:auto"></div>
-          <p class="body-sm">Users locate target items unaided</p>
+          <p class="body-sm" style="font-size:max(min(18px,2.5vh),1.1vw);line-height:1.35;opacity:.9">Users locate items unaided</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:.8vh">
-          <div style="height:1px;background:var(--ink)"></div>
-          <div class="t-meta">RETRIEVAL MOV</div>
-          <div style="font-family:var(--sans);font-weight:200;font-size:min(4vw,7vh);line-height:.95;letter-spacing:-.04em">&le; 60s</div>
+        <div style="display:flex;flex-direction:column;gap:.6vh">
+          <div style="height:2px;background:var(--ink)"></div>
+          <div class="t-meta" style="font-size:14px;font-weight:600">RETRIEVAL MOV</div>
+          <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.95;letter-spacing:-.04em">&le; 60s</div>
           <div style="height:1px;background:var(--border-subtle);margin-top:auto"></div>
-          <p class="body-sm">Planned task speed vs. folder lookup</p>
+          <p class="body-sm" style="font-size:max(min(18px,2.5vh),1.1vw);line-height:1.35;opacity:.9">Planned task vs. folder search</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:.8vh">
-          <div style="height:1px;background:var(--accent)"></div>
-          <div class="t-meta" style="color:var(--accent-ink)">EVIDENCE BASE</div>
-          <div style="font-family:var(--sans);font-weight:200;font-size:min(4vw,7vh);line-height:.95;letter-spacing:-.04em;color:var(--accent-display)">7</div>
+        <div style="display:flex;flex-direction:column;gap:.6vh">
+          <div style="height:2px;background:var(--accent)"></div>
+          <div class="t-meta" style="font-size:14px;font-weight:600;color:var(--accent-ink)">EVIDENCE BASE</div>
+          <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.95;letter-spacing:-.04em;color:var(--accent-display)">7</div>
           <div style="height:1px;background:var(--border-subtle);margin-top:auto"></div>
-          <p class="body-sm">RAG &amp; PMBOK 7th ed. references</p>
+          <p class="body-sm" style="font-size:max(min(18px,2.5vh),1.1vw);line-height:1.35;opacity:.9">RAG &amp; PMBOK 7th ed. refs</p>
         </div>
       </div>
     </div>
@@ -1838,44 +2019,70 @@
 <section class="slide dark" data-layout="S19" data-animate="four-cards" data-slide-id="stakeholders-value">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">PROPOSAL · STAKEHOLDERS &amp; MOV</div>
-      <div class="r">03 / 10</div>
+      <div class="l"><span class="part-kicker">PART 02 · PROPOSAL · STAKEHOLDERS &amp; MOV</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 02 · LI CHUNZE</span>
+        <span class="slide-num-pill">03 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:5.2vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:2.2vh">
-        <div style="height:2px;width:80px;background:var(--accent-ink-inverse)"></div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.4vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.8vh">
+        <div style="height:2px;width:88px;background:var(--accent-ink-inverse)"></div>
         <div>
-          <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--paper)">Four Real-World Product Stakeholders</h2>
+          <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--paper)">Four Real-World Product Stakeholders</h2>
         </div>
-        <p class="lead" style="max-width:74ch;color:rgba(var(--paper-rgb),.78);font-weight:400">
-          Aligned with PMBOK Guide 7th ed. (PMI, 2021), sponsor rollout hinges on retrieval speed, user feedback, onboarding effort, and ongoing support costs.
+        <p class="lead" style="max-width:74ch;color:rgba(var(--paper-rgb),.88);font-weight:400;font-size:max(min(21px,2.92vh),1.35vw);line-height:1.42">
+          Per PMBOK Guide 7th ed. (PMI, 2021), sponsor rollout hinges on retrieval speed, user feedback, onboarding effort, and ongoing support costs.
         </p>
       </div>
 
-      <div data-anim="up" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.2vw;align-items:stretch">
-        <article style="border-top:2px solid rgba(var(--paper-rgb),.32);padding:2.8vh 1.4vw 2.4vh;background:rgba(var(--paper-rgb),.06);display:flex;flex-direction:column;gap:1.8vh">
-          <div class="t-meta" style="color:var(--accent-ink-inverse)">— 01 / END USERS</div>
-          <h3 style="font-family:var(--sans);font-weight:400;font-size:min(2vw,3.5vh);line-height:1.15;color:var(--paper)">Staff &amp; Knowledge Workers</h3>
-          <p class="body-sm" style="color:rgba(var(--paper-rgb),.8);margin-top:auto">Capture PDFs, links, and notes on mobile; retrieve trusted source passages within 60 seconds.</p>
+      <div data-anim="up" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.8vw;align-items:stretch">
+        <article style="border-top:2px solid rgba(var(--paper-rgb),.38);padding:2.4vh 1.4vw 2vh;background:rgba(var(--paper-rgb),.07);display:flex;flex-direction:column;gap:1.6vh">
+          <div class="t-meta" style="color:var(--accent-ink-inverse);font-size:15px;font-weight:600;opacity:1">— 01 / END USERS</div>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <circle cx="19" cy="12" r="6" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7 33c0-6.6 5.4-11 12-11s12 4.4 12 11" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <h3 class="card-ttl-lg" style="color:var(--paper)">Staff &amp; Knowledge Workers</h3>
+          <p class="card-copy" style="color:rgba(var(--paper-rgb),.88)">Capture PDFs, links, and notes on Android; verify answers directly via cited source passages.</p>
+          <div class="card-foot">BENCHMARK: 4 OF 5 IN &le; 60S</div>
         </article>
 
-        <article style="border-top:2px solid rgba(var(--paper-rgb),.32);padding:2.8vh 1.4vw 2.4vh;background:rgba(var(--paper-rgb),.06);display:flex;flex-direction:column;gap:1.8vh">
-          <div class="t-meta" style="color:var(--accent-ink-inverse)">— 02 / DEV TEAM</div>
-          <h3 style="font-family:var(--sans);font-weight:400;font-size:min(2vw,3.5vh);line-height:1.15;color:var(--paper)">PM &amp; Engineers</h3>
-          <p class="body-sm" style="color:rgba(var(--paper-rgb),.8);margin-top:auto">Deliver the Android app, self-hosted archive, RAG pipeline, onboarding guides, and comparative timing checks.</p>
+        <article style="border-top:2px solid rgba(var(--paper-rgb),.38);padding:2.4vh 1.4vw 2vh;background:rgba(var(--paper-rgb),.07);display:flex;flex-direction:column;gap:1.6vh">
+          <div class="t-meta" style="color:var(--accent-ink-inverse);font-size:15px;font-weight:600;opacity:1">— 02 / DEV TEAM</div>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="30" height="22" stroke="currentColor" stroke-width="1.8"/>
+            <polyline points="12,15 16,19 12,23" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="19" y1="23" x2="26" y2="23" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <h3 class="card-ttl-lg" style="color:var(--paper)">PM &amp; Engineers</h3>
+          <p class="card-copy" style="color:rgba(var(--paper-rgb),.88)">Build Android capture, self-hosted archive, RAG indexing, user onboarding, and timing benchmarks.</p>
+          <div class="card-foot">BUILD: ANDROID + RAG</div>
         </article>
 
-        <article style="border-top:2px solid rgba(var(--paper-rgb),.32);padding:2.8vh 1.4vw 2.4vh;background:rgba(var(--paper-rgb),.06);display:flex;flex-direction:column;gap:1.8vh">
-          <div class="t-meta" style="color:var(--accent-ink-inverse)">— 03 / IT OPS</div>
-          <h3 style="font-family:var(--sans);font-weight:400;font-size:min(2vw,3.5vh);line-height:1.15;color:var(--paper)">System Administrators</h3>
-          <p class="body-sm" style="color:rgba(var(--paper-rgb),.8);margin-top:auto">Manage server hosting, access control, backup procedures, and RAG outage fallback verification.</p>
+        <article style="border-top:2px solid rgba(var(--paper-rgb),.38);padding:2.4vh 1.4vw 2vh;background:rgba(var(--paper-rgb),.07);display:flex;flex-direction:column;gap:1.6vh">
+          <div class="t-meta" style="color:var(--accent-ink-inverse);font-size:15px;font-weight:600;opacity:1">— 03 / IT OPS</div>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="26" height="10" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="6" y="22" width="26" height="10" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="10" y="10" width="4" height="2" fill="currentColor"/>
+            <rect x="10" y="26" width="4" height="2" fill="currentColor"/>
+          </svg>
+          <h3 class="card-ttl-lg" style="color:var(--paper)">System Administrators</h3>
+          <p class="card-copy" style="color:rgba(var(--paper-rgb),.88)">Operate self-hosted server hosting, access control, automated backups, and outage readiness.</p>
+          <div class="card-foot">OPS: BACKUP &amp; FALLBACK TEST</div>
         </article>
 
-        <article class="card-accent" style="padding:2.8vh 1.4vw 2.4vh;display:flex;flex-direction:column;gap:1.8vh">
-          <div class="t-meta">— 04 / SPONSOR</div>
-          <h3 style="font-family:var(--sans);font-weight:400;font-size:min(2vw,3.5vh);line-height:1.15;color:var(--accent-on)">Department Management</h3>
-          <p class="body-sm" style="color:rgba(var(--accent-on-rgb),.9);margin-top:auto">Approves resources and evaluates retrieval timings, onboarding effort, and support costs for rollout.</p>
+        <article class="card-accent" style="padding:2.4vh 1.4vw 2vh;display:flex;flex-direction:column;gap:1.6vh">
+          <div class="t-meta" style="font-size:15px;font-weight:700;opacity:1">— 04 / SPONSOR</div>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <polygon points="19,4 33,11 33,22 19,34 5,22 5,11" stroke="currentColor" stroke-width="1.8"/>
+            <polyline points="13,19 17,23 25,15" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <h3 class="card-ttl-lg" style="color:var(--accent-on)">Department Management</h3>
+          <p class="card-copy" style="color:rgba(var(--accent-on-rgb),.95)">Authorizes resources and evaluates lookup speeds, onboarding effort, and support costs.</p>
+          <div class="card-foot">DECISION: ROLLOUT APPROVAL</div>
         </article>
       </div>
     </div>
@@ -1886,102 +2093,102 @@
 <section class="slide light" data-layout="S08" data-animate="duo-mirror" data-slide-id="scope-boundaries">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">PROPOSAL · SCOPE DEFINITION</div>
-      <div class="r">04 / 10</div>
+      <div class="l"><span class="part-kicker">PART 02 · PROPOSAL · SCOPE DEFINITION</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 02 · LI CHUNZE</span>
+        <span class="slide-num-pill">04 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:flex;flex-direction:column;gap:4vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-cat accent">BOUNDARY DISCIPLINE</div>
-        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Initial Release Scope vs. Deferred Items</h2>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.6vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat accent" style="font-size:15px">BOUNDARY DISCIPLINE</div>
+        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Initial Release Scope vs. Deferred Items</h2>
       </div>
 
       <div class="duo-compare" style="margin-top:0">
-        <div class="col accent">
-          <div class="col-tag"><span class="num">IN</span> INITIAL RELEASE BASELINE</div>
-          <div class="col-ttl">Core Deliverables</div>
-          <p class="col-desc">Focused four-part delivery engineered to hit the 60-second benchmark and safe IT handover.</p>
+        <div class="col accent" style="justify-content:flex-start">
+          <div class="col-tag" style="font-size:15px"><span class="num">IN</span> INITIAL RELEASE BASELINE (4 ITEMS)</div>
+          <div class="col-ttl" style="font-size:min(3.4vw,6vh)">Core Deliverables</div>
+          <p class="col-desc">Focused four-part pilot scope built to hit the 60-second benchmark and reliable IT handover.</p>
           <ul class="col-list">
-            <li>Mobile capture (PDFs, web links, text notes) to a self-hosted archive</li>
-            <li>Title search &amp; RAG QA with direct links to cited source passages</li>
-            <li>User onboarding guide, access control, backup setup &amp; IT handover</li>
-            <li>Pre-launch sysadmin check ensuring capture &amp; title search survive RAG downtime</li>
+            <li><strong>Mobile Capture &amp; Archive:</strong> PDFs, web links, and notes saved into one self-hosted archive</li>
+            <li><strong>Cited Search &amp; RAG:</strong> Title search and RAG QA linking directly to source passages</li>
+            <li><strong>IT Handover Package:</strong> Onboarding guides, access control setup, and backup runbooks</li>
+            <li><strong>Offline Fallback Check:</strong> Sysadmin test proving capture &amp; title search survive RAG downtime</li>
           </ul>
         </div>
 
         <div class="vrule"></div>
 
-        <div class="col">
-          <div class="col-tag"><span class="num">OUT</span> EXPLICITLY DEFERRED</div>
-          <div class="col-ttl">Scope Exclusions</div>
-          <p class="col-desc">Deliberately omitted from Task 1 baseline to protect the 90-hour schedule and single-team quality.</p>
+        <div class="col" style="justify-content:flex-start">
+          <div class="col-tag" style="font-size:15px"><span class="num">OUT</span> EXPLICITLY DEFERRED (4 ITEMS)</div>
+          <div class="col-ttl" style="font-size:min(3.4vw,6vh)">Scope Exclusions</div>
+          <p class="col-desc">Excluded deliberately to prevent scope creep and protect quality across our five-member baseline.</p>
           <ul class="col-list">
-            <li>iOS client development outside the initial Android mobile deliverable</li>
-            <li>Multi-tenant cloud hosting beyond the single self-hosted deployment</li>
-            <li>Enterprise-wide single sign-on (SSO) directory integration</li>
-            <li>Automated bulk migration of existing third-party document archives</li>
+            <li><strong>No iOS Client:</strong> Deferred outside the initial Android mobile application deliverable</li>
+            <li><strong>No Multi-Tenant Cloud:</strong> Single self-hosted deployment instead of shared SaaS hosting</li>
+            <li><strong>No Enterprise SSO:</strong> Corporate identity directory integration deferred post-pilot</li>
+            <li><strong>No Legacy Migration:</strong> No automated bulk import of third-party document archives</li>
           </ul>
         </div>
+      </div>
+
+      <div class="scope-footer">
+        <div class="scope-footer-cell"><span class="lbl">COMMITTED SCOPE</span><span class="val">4 Core Deliverables</span></div>
+        <div class="scope-footer-cell"><span class="lbl">DEFERRED SCOPE</span><span class="val">4 Controlled Exclusions</span></div>
+        <div class="scope-footer-cell"><span class="lbl">EFFORT GUARD</span><span class="val">90 Person-Hours</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Slide 05 · Core Workflow & Safeguard · S05 -->
+<!-- Slide 05 · Core Workflow & Real Android Proof · S05 -->
 <section class="slide grey" data-layout="S05" data-animate="stack-build" data-slide-id="core-workflow">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">PROPOSAL APPENDIX A · WORKFLOW DESIGN</div>
-      <div class="r">05 / 10</div>
+      <div class="l"><span class="part-kicker">PART 03 · APPENDIX A · CORE WORKFLOW</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 03 · LIN ZHIHUA</span>
+        <span class="slide-num-pill">05 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:4.4vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-cat accent">THREE-STAGE SYSTEM PIPELINE</div>
-        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Capture, Cite &amp; Degrade Safely</h2>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.8vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat accent" style="font-size:15px">THREE-STAGE SYSTEM PIPELINE · REAL ANDROID UI</div>
+        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Capture, Cite &amp; Degrade Safely</h2>
       </div>
 
-      <div class="stack-row" style="margin-top:0">
+      <div class="stack-row">
         <article class="stack-block" style="background:var(--paper);color:var(--ink)">
           <div class="layer-nb">STEP 01 · INGEST</div>
-          <div class="layer-icon">
-            <svg viewBox="0 0 36 36" aria-hidden="true">
-              <rect x="7" y="4" width="22" height="28" class="stroke"/>
-              <line x1="12" y1="12" x2="24" y2="12" class="stroke"/>
-              <line x1="12" y1="18" x2="20" y2="18" class="stroke"/>
-              <line x1="18" y1="22" x2="18" y2="28" class="stroke"/>
-            </svg>
+          <div class="frame-img r-21x9">
+            <img src="images/05-step1-capture-21x9.png" data-image-slot="s05-step1-21x9" alt="PerClip Android Flash Note composer and Save Flash Note action" loading="eager">
           </div>
           <h3 class="layer-ttl">Capture &amp; Archive</h3>
-          <p class="layer-desc">Android client sends PDFs, web links, or text notes into one self-hosted repository and returns an identifiable saved record.</p>
-          <div class="layer-tag">MOBILE CLIENT → PRIVATE ARCHIVE</div>
+          <p class="layer-desc">Android client captures PDFs, web links, or notes into one private repository and returns an identifiable receipt.</p>
+          <div class="layer-tag">MOBILE CLIENT &rarr; SELF-HOSTED ARCHIVE</div>
         </article>
 
         <article class="stack-block b-ink">
           <div class="layer-nb">STEP 02 · RETRIEVE</div>
-          <div class="layer-icon">
-            <svg viewBox="0 0 36 36" aria-hidden="true">
-              <circle cx="15" cy="15" r="9" class="stroke"/>
-              <line x1="22" y1="22" x2="31" y2="31" class="stroke"/>
-              <line x1="11" y1="15" x2="19" y2="15" class="stroke"/>
-            </svg>
+          <div class="frame-img r-21x9">
+            <img src="images/05-step2-search-21x9.png" data-image-slot="s05-step2-21x9" alt="Personal library title search and Memory details original content verification" loading="eager">
           </div>
           <h3 class="layer-ttl">Search &amp; Verify</h3>
-          <p class="layer-desc">Staff locate items via title search or natural-language RAG QA, then jump directly to cited source passages to verify accuracy.</p>
-          <div class="layer-tag">TITLE LOOKUP + CITED RAG QA</div>
+          <p class="layer-desc">Locate items via title lookup or natural-language RAG QA, then jump to cited source passages to verify accuracy.</p>
+          <div class="layer-tag">TITLE SEARCH + ORIGINAL SOURCE LINK</div>
         </article>
 
         <article class="stack-block b-accent">
           <div class="layer-nb">STEP 03 · SAFEGUARD</div>
-          <div class="layer-icon">
-            <svg viewBox="0 0 36 36" aria-hidden="true">
-              <polygon points="18,4 31,10 31,20 18,32 5,20 5,10" class="stroke"/>
-              <polyline points="12,18 16,22 24,14" class="stroke"/>
-            </svg>
+          <div class="frame-img r-21x9">
+            <img src="images/05-step3-fallback-21x9.png" data-image-slot="s05-step3-21x9" alt="PerClip Settings showing separate Connection check and optional RAGFlow status" loading="eager">
           </div>
           <h3 class="layer-ttl">Graceful Degradation</h3>
-          <p class="layer-desc">Before release, developers and system administrators verify that saving new items and title search keep working if RAG goes offline.</p>
-          <div class="layer-tag">PRE-LAUNCH SYSADMIN FALLBACK TEST</div>
+          <p class="layer-desc">Developers and sysadmin verify before release that saving and title search keep working if RAG is unavailable.</p>
+          <div class="layer-tag">SEPARATE RAGFLOW · OFFLINE FALLBACK</div>
         </article>
       </div>
     </div>
@@ -1992,68 +2199,85 @@
 <section class="slide light" data-layout="S16" data-animate="field-notes" data-slide-id="team-skills-roles">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">TEAM CHARTER · ROLES, SKILLS &amp; EFFORT</div>
-      <div class="r">06 / 10</div>
+      <div class="l"><span class="part-kicker">PART 03 · TEAM CHARTER · ROLES, SKILLS &amp; EFFORT</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 03 · LIN ZHIHUA</span>
+        <span class="slide-num-pill">06 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.6vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.2vh">
-        <div class="t-cat accent">GROUP 2 — TEAM PERCLIP</div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.6vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat accent" style="font-size:15px">GROUP 2 — TEAM PERCLIP · CHARTER SECTIONS 2–4</div>
         <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Member Ownership &amp; Cross-Review Matrix</h2>
       </div>
 
-      <div data-anim="up" class="sub-grid-3-2" style="margin-top:0">
+      <div data-anim="up" class="sub-grid-3-2" style="margin-top:0;gap:1.5vh 1.4vw">
         <article class="sub-card">
           <div class="nb-corner">01 · LEADER</div>
           <h3 class="ttl">Xingjian Tian</h3>
-          <p class="desc"><strong>Skills:</strong> Integration, Agile coordination, Stakeholder Comms.<br><strong>Owns:</strong> Charter governance, integration &amp; logs · PR: Overall Plan.</p>
+          <div class="chip-row"><span class="skill-chip">Integration</span><span class="skill-chip">Agile</span><span class="skill-chip">PMBOK</span></div>
+          <p class="desc">Stakeholder alignment, charter governance, communication logs, and team integration.</p>
+          <div class="card-foot">PEER REVIEW: QUALITY &amp; OVERALL PLAN</div>
         </article>
 
         <article class="sub-card">
           <div class="nb-corner">02 · REQ &amp; MOV</div>
           <h3 class="ttl">Li Chunze</h3>
-          <p class="desc"><strong>Skills:</strong> Requirements Eng, Scope Baseline, MOV Metrics.<br><strong>Owns:</strong> Problem, scope boundaries &amp; 60s target · PR: Charter.</p>
+          <div class="chip-row"><span class="skill-chip">Requirements</span><span class="skill-chip">Scope</span><span class="skill-chip">MOV</span></div>
+          <p class="desc">Problem framing, release scope boundaries, user retrieval tasks, and 60s target.</p>
+          <div class="card-foot">PEER REVIEW: STAKEHOLDER &amp; CHARTER</div>
         </article>
 
         <article class="sub-card">
           <div class="nb-corner">03 · WBS &amp; RAG</div>
           <h3 class="ttl">Lin Zhihua</h3>
-          <p class="desc"><strong>Skills:</strong> WBS/CPM Scheduling, Python/FastAPI, RAG Pipeline.<br><strong>Owns:</strong> Dependencies, milestones &amp; pipeline · PR: Scope.</p>
+          <div class="chip-row"><span class="skill-chip">WBS / CPM</span><span class="skill-chip">FastAPI</span><span class="skill-chip">RAG</span></div>
+          <p class="desc">Task dependencies, milestone tracking, Android archive, and RAG workflow sync.</p>
+          <div class="card-foot">PEER REVIEW: REQUIREMENTS &amp; SCOPE</div>
         </article>
 
         <article class="sub-card">
           <div class="nb-corner">04 · COST &amp; RISK</div>
           <h3 class="ttl">Tan Shirong</h3>
-          <p class="desc"><strong>Skills:</strong> Cost Estimation, Risk Register, Support Analysis.<br><strong>Owns:</strong> MYR 2,585 estimate &amp; risk log · PR: WBS &amp; Schedule.</p>
+          <div class="chip-row"><span class="skill-chip">MYR 2,585</span><span class="skill-chip">Risk Log</span><span class="skill-chip">Ops Cost</span></div>
+          <p class="desc">Resource allocation, phase cost baseline, support cost analysis, and risk register.</p>
+          <div class="card-foot">PEER REVIEW: WBS &amp; PROJECT SCHEDULE</div>
         </article>
 
         <article class="sub-card">
           <div class="nb-corner">05 · QA &amp; OPS</div>
           <h3 class="ttl">Zhang Shuai</h3>
-          <p class="desc"><strong>Skills:</strong> QA/UAT Design, Speed Auditing, IT Handover.<br><strong>Owns:</strong> Timing tests, outage test &amp; handover · PR: Cost &amp; Risk.</p>
+          <div class="chip-row"><span class="skill-chip">QA / UAT</span><span class="skill-chip">Timing</span><span class="skill-chip">Handover</span></div>
+          <p class="desc">Comparative retrieval speed tests, RAG outage check with sysadmin, and IT handover.</p>
+          <div class="card-foot">PEER REVIEW: BUDGET &amp; RISK REGISTER</div>
         </article>
 
         <article class="sub-card accent">
-          <div class="nb-corner">BASELINE</div>
-          <h3 class="ttl" style="color:var(--accent-on)">90 Person-Hours</h3>
-          <p class="desc" style="color:rgba(var(--accent-on-rgb),.92);opacity:1"><strong>Allocation:</strong> 18 hours per member evenly across 4 phases.<br><strong>Charter Sign-off:</strong> 5 / 5 signed 18–19 Nov 2026.</p>
+          <div class="nb-corner" style="color:rgba(var(--accent-on-rgb),.88);opacity:1">BASELINE</div>
+          <div style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:.95;letter-spacing:-.04em;color:var(--accent-on)">90 Hours</div>
+          <p class="desc" style="color:rgba(var(--accent-on-rgb),.95);opacity:1">18 hours planned per member across 4 balanced delivery phases.</p>
+          <div class="card-foot">CHARTER SIGNED: 5 / 5 (18–19 NOV 2026)</div>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Slide 07 · Meeting Schedule · S11 -->
+<!-- Slide 07 · Standard Governance Cadence · S11 -->
 <section class="slide dark" data-layout="S11" data-animate="timeline-walk" data-slide-id="meeting-schedule">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">TEAM CHARTER · SECTION 5 GOVERNANCE</div>
-      <div class="r">07 / 10</div>
+      <div class="l"><span class="part-kicker">PART 04 · TEAM CHARTER · SECTION 5 GOVERNANCE</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 04 · TAN SHIRONG</span>
+        <span class="slide-num-pill">07 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:3.6vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-cat" style="color:var(--accent-ink-inverse)">MEETING CADENCE (20:00 MYT / UTC+8)</div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.4vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat" style="color:var(--accent-ink-inverse);font-size:15px">MEETING CADENCE (20:00 MYT / UTC+8)</div>
         <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--paper)">Standard Gates &amp; Weekly Sync</h2>
       </div>
 
@@ -2073,7 +2297,7 @@
             <div class="label">
               <div class="yr">STAGE 02 · THU 20:00</div>
               <div class="name">Weekly Sync</div>
-              <div class="desc">As needed · progress &amp; blockers</div>
+              <div class="desc">As needed: blockers &amp; updates</div>
             </div>
           </div>
 
@@ -2082,7 +2306,7 @@
             <div class="label">
               <div class="yr">STAGE 03 · TASK 1</div>
               <div class="name">Gate Review 1</div>
-              <div class="desc">Freeze Proposal &amp; Team Charter</div>
+              <div class="desc">Proposal &amp; Charter freeze</div>
             </div>
           </div>
 
@@ -2091,7 +2315,7 @@
             <div class="label">
               <div class="yr">STAGE 04 · TASK 2</div>
               <div class="name">Gate Review 2</div>
-              <div class="desc">Readiness review: Project Charter</div>
+              <div class="desc">Project Charter readiness</div>
             </div>
           </div>
 
@@ -2106,8 +2330,22 @@
         </div>
       </div>
 
-      <div class="t-meta" style="color:rgba(var(--paper-rgb),.65);border-top:1px solid rgba(var(--paper-rgb),.18);padding-top:1.8vh">
-        ALL SESSIONS AT 20:00 MYT (UTC+8) · STATUS UPDATES SHARED 12 HOURS AHEAD · DECISIONS LOGGED WITH OWNER &amp; DUE DATE
+      <div class="gov-strip">
+        <div class="gov-cell">
+          <div class="g-lbl">STANDARD TIME WINDOW</div>
+          <div class="g-val">20:00 MYT</div>
+          <div class="g-sub">Consistent evening UTC+8 slot agreed by all 5 postgraduate members.</div>
+        </div>
+        <div class="gov-cell">
+          <div class="g-lbl">PRE-SYNC PREPARATION</div>
+          <div class="g-val">12 Hours Prior</div>
+          <div class="g-sub">Written status updates posted ahead so calls stay brief and focused.</div>
+        </div>
+        <div class="gov-cell">
+          <div class="g-lbl">DECISION TRACEABILITY</div>
+          <div class="g-val">Owner + Due Date</div>
+          <div class="g-sub">Every gate review resolution is logged with accountable follow-up.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -2117,51 +2355,64 @@
 <section class="slide light" data-layout="S13" data-animate="three-forces" data-slide-id="locations-comms">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">CHARTER SECTIONS 6–7 · COLLABORATION &amp; COST</div>
-      <div class="r">08 / 10</div>
+      <div class="l"><span class="part-kicker">PART 04 · CHARTER SECTIONS 6–7 · COLLABORATION &amp; COST</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 04 · TAN SHIRONG</span>
+        <span class="slide-num-pill">08 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.6vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.2vh">
-        <div class="t-cat accent">INFRASTRUCTURE &amp; SLA</div>
-        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Venues, Communication &amp; Cost Baseline</h2>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.6vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat accent" style="font-size:15px">INFRASTRUCTURE, SLA &amp; RESOURCE BASELINE</div>
+        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Venues, Communication &amp; Cost Baseline</h2>
       </div>
 
-      <div data-anim="up" style="display:grid;grid-template-columns:5fr 11fr;gap:2.4vw;min-height:0;align-items:stretch">
-        <div class="card-ink" style="padding:3.2vh 2.2vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
-          <div style="display:flex;flex-direction:column;gap:1.8vh;position:relative;z-index:1">
-            <div class="t-cat" style="color:var(--accent-ink-inverse)">HYBRID WORKFLOW</div>
-            <h3 style="font-family:var(--sans);font-weight:200;font-size:min(3.1vw,5.4vh);line-height:1.08;letter-spacing:-.025em;color:var(--paper)">Fast Async Sync.<br>Traceable Review.</h3>
-            <p class="body-sm" style="color:rgba(var(--paper-rgb),.78)">Shared workspace pairs Google Docs authoring with GitHub issue tracking across every milestone.</p>
+      <div data-anim="up" class="forces-split">
+        <div class="card-ink" style="padding:2.8vh 2.2vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+          <div style="display:flex;flex-direction:column;gap:1.6vh">
+            <div class="t-cat" style="color:var(--accent-ink-inverse);font-size:15px">HYBRID WORKFLOW</div>
+            <h3 style="font-family:var(--sans);font-weight:200;font-size:min(3.1vw,5.4vh);line-height:1.06;letter-spacing:-.025em;color:var(--paper)">Fast Async Sync.<br>Traceable Review.</h3>
+            <p class="card-copy" style="color:rgba(var(--paper-rgb),.86)">Google Docs drafting paired with version-controlled GitHub issue tracking across every task.</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:1.2vh;border-top:1px solid rgba(var(--paper-rgb),.2);padding-top:2vh;position:relative;z-index:1">
-            <div class="t-meta" style="color:rgba(var(--paper-rgb),.72)">PLANNED BUDGET BASELINE</div>
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(3.4vw,6vh);line-height:1;letter-spacing:-.03em;color:var(--accent-ink-inverse)">MYR 2,585</div>
+          <div style="display:flex;flex-direction:column;gap:1.4vh;border-top:1px solid rgba(var(--paper-rgb),.26);padding-top:1.8vh">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <span class="t-meta" style="color:rgba(var(--paper-rgb),.72);font-size:14px">PLANNED EFFORT</span>
+              <span style="font-family:var(--sans);font-size:21px;font-weight:600;color:var(--paper)">90 hrs (5 &times; 18h)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <span class="t-meta" style="color:rgba(var(--paper-rgb),.72);font-size:14px">RESPONSE SLA</span>
+              <span style="font-family:var(--sans);font-size:21px;font-weight:600;color:var(--paper)">24h / Same-Day</span>
+            </div>
+            <div style="border-top:1px solid rgba(var(--paper-rgb),.22);padding-top:1.4vh">
+              <div class="t-meta" style="color:var(--accent-ink-inverse);font-size:14px;font-weight:600">PLANNED BUDGET BASELINE</div>
+              <div style="font-family:var(--sans);font-weight:200;font-size:min(3.6vw,6.2vh);line-height:1;letter-spacing:-.03em;color:var(--accent-ink-inverse);margin-top:.4vh">MYR 2,585</div>
+            </div>
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1.8vh">
-          <article class="card-fill" style="padding:2.6vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:2vw;align-items:center;flex:1">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">01</div>
-            <div style="display:flex;flex-direction:column;gap:1.2vh">
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:min(1.85vw,3.2vh);line-height:1.2;color:var(--text-primary)">Venues &amp; Workspace</h3>
-              <p class="body-sm">Primary online via <strong>Google Meet</strong>; physical meetings at <strong>UTM Faculty of Computing Level 5 Meeting Room</strong>; shared <strong>Google Docs + GitHub repository</strong>.</p>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1.6vh">
+          <article class="card-fill" style="padding:2.2vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:1.8vw;align-items:center;flex:1">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.6vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">01</div>
+            <div style="display:flex;flex-direction:column;gap:1vh">
+              <h3 class="card-ttl-lg" style="color:var(--text-primary)">Venues &amp; Shared Workspace</h3>
+              <p class="card-copy">Primary online sessions via <strong>Google Meet</strong>; physical meetings at <strong>UTM Faculty of Computing Level 5 Meeting Room</strong>; shared <strong>Google Docs + GitHub repository</strong>.</p>
             </div>
           </article>
 
-          <article class="card-fill" style="padding:2.6vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:2vw;align-items:center;flex:1">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">02</div>
-            <div style="display:flex;flex-direction:column;gap:1.2vh">
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:min(1.85vw,3.2vh);line-height:1.2;color:var(--text-primary)">Communication &amp; Response SLA</h3>
-              <p class="body-sm"><strong>WeChat group</strong> for day-to-day updates; <strong>GitHub Issues</strong> for task tracking and peer review; <strong>24-hour</strong> routine / <strong>same-day</strong> urgent blocker SLA.</p>
+          <article class="card-fill" style="padding:2.2vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:1.8vw;align-items:center;flex:1">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.6vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">02</div>
+            <div style="display:flex;flex-direction:column;gap:1vh">
+              <h3 class="card-ttl-lg" style="color:var(--text-primary)">Communication &amp; Response SLA</h3>
+              <p class="card-copy"><strong>WeChat group</strong> handles daily coordination while <strong>GitHub Issues</strong> track peer reviews under a <strong>24-hour routine</strong> and <strong>same-day urgent blocker SLA</strong>.</p>
             </div>
           </article>
 
-          <article class="card-fill" style="padding:2.6vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:2vw;align-items:center;flex:1">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">03</div>
-            <div style="display:flex;flex-direction:column;gap:1.2vh">
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:min(1.85vw,3.2vh);line-height:1.2;color:var(--text-primary)">Cost, Support &amp; Risk Controls</h3>
-              <p class="body-sm">Phase-by-phase <strong>MYR 2,585</strong> planned baseline across 90 hours, ongoing IT support cost analysis, and centralized project risk register.</p>
+          <article class="card-fill" style="padding:2.2vh 2vw;display:grid;grid-template-columns:6vw 1fr;gap:1.8vw;align-items:center;flex:1">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.6vh);line-height:.9;letter-spacing:-.04em;color:var(--accent-ink)">03</div>
+            <div style="display:flex;flex-direction:column;gap:1vh">
+              <h3 class="card-ttl-lg" style="color:var(--text-primary)">Cost, Support &amp; Risk Controls</h3>
+              <p class="card-copy">Phase-by-phase <strong>MYR 2,585</strong> estimate across 90 hours, paired with ongoing IT support cost analysis and centralized risk management.</p>
             </div>
           </article>
         </div>
@@ -2174,51 +2425,60 @@
 <section class="slide grey" data-layout="S04" data-animate="grid-reveal" data-slide-id="rules-ethics-quality">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">CHARTER SECTION 8 · QUALITY &amp; REFERENCES</div>
-      <div class="r">09 / 10</div>
+      <div class="l"><span class="part-kicker">PART 05 · CHARTER SECTION 8 · QUALITY &amp; REFERENCES</span></div>
+      <div class="chrome-right">
+        <span class="speaker-badge">SPEAKER 05 · ZHANG SHUAI</span>
+        <span class="slide-num-pill">09 / 10</span>
+      </div>
     </div>
 
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.6vh;padding-bottom:3vh">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.2vh">
-        <div class="t-cat accent">DISCIPLINE &amp; ASSURANCE</div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.6vh;padding-bottom:2vh">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1vh">
+        <div class="t-cat accent" style="font-size:15px">DISCIPLINE, ASSURANCE &amp; EVIDENCE</div>
         <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">Team Rules, Quality Checks &amp; Evidence Base</h2>
       </div>
 
-      <div class="sub-grid-3-2" style="margin-top:0">
+      <div class="sub-grid-3-2" style="margin-top:0;gap:1.5vh 1.4vw">
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">01 · GOALS</div>
           <h3 class="ttl">Clear Targets</h3>
-          <p class="desc">Deliver Task 1 (Proposal &amp; Charter), Task 2 (Project Charter), and group presentations on schedule; focus on 60s speed, fallback &amp; handover.</p>
+          <p class="desc">Deliver Task 1, Task 2, and presentations on schedule; focus initial release on 60s speed, fallback &amp; handover.</p>
+          <div class="card-foot">CHARTER SEC 8.1 · MILESTONE FOCUS</div>
         </article>
 
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">02 · VALUES</div>
           <h3 class="ttl">24h Peer Review</h3>
-          <p class="desc">Individual accountability, transparent progress updates, and constructive reviews grounded in retrieval metrics and costs.</p>
+          <p class="desc">Individual accountability, transparent progress tracking, and constructive reviews grounded in verified metrics and costs.</p>
+          <div class="card-foot">CHARTER SEC 8.2 · 24H REVIEW SLA</div>
         </article>
 
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">03 · ETHICS</div>
           <h3 class="ttl">Strict Data Privacy</h3>
-          <p class="desc">Honest capability reporting and APA 7th attribution; zero API keys, credentials, or private files stored in shared repositories.</p>
+          <p class="desc">Honest capability reporting and strict APA 7th citation; zero API keys, credentials, or private files in shared repos.</p>
+          <div class="card-foot">CHARTER SEC 8.3 · ZERO SECRETS</div>
         </article>
 
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">04 · RULES</div>
           <h3 class="ttl">Change &amp; Escalation</h3>
-          <p class="desc">Gate reviews, consensus scope updates, immediate delay notice with recovery plan, and documented team-leader escalation.</p>
+          <p class="desc">Gate reviews, consensus scope updates, immediate delay notice with recovery plan, and leader-logged escalation.</p>
+          <div class="card-foot">CHARTER SEC 8.4 · CONSENSUS CONTROL</div>
         </article>
 
         <article class="sub-card accent">
-          <div class="nb-corner">05 · QA TEST</div>
+          <div class="nb-corner" style="color:rgba(var(--accent-on-rgb),.88);opacity:1">05 · QA TEST</div>
           <h3 class="ttl" style="color:var(--accent-on)">Verification &amp; Handover</h3>
-          <p class="desc" style="color:rgba(var(--accent-on-rgb),.92);opacity:1">Comparative PerClip vs. folder timing checks, pre-launch RAG outage check with sysadmin, and full IT operations handover.</p>
+          <p class="desc" style="color:rgba(var(--accent-on-rgb),.95);opacity:1">Comparative PerClip vs. folder timing checks, pre-launch RAG outage check with sysadmin, and IT handover.</p>
+          <div class="card-foot">PRE-RELEASE BENCHMARK &amp; UAT GATE</div>
         </article>
 
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">06 · REFS</div>
           <h3 class="ttl">7 APA Foundations</h3>
           <p class="desc">PMI (2021) PMBOK 7th ed.; Lewis et al. (2020); Gao et al. (2023); Asai, Edge, Shi &amp; Yan (2024) RAG reliability studies.</p>
+          <div class="card-foot">PEER-REVIEWED RAG &amp; PMBOK BASE</div>
         </article>
       </div>
     </div>
@@ -2229,58 +2489,61 @@
 <section class="slide split" data-layout="SWISS-CLOSING-ASCII" data-animate="split-statement" data-slide-id="closing">
   <div class="canvas-card">
     <div class="split-half">
-      <div class="half b-accent" style="padding:5.6vh 3.6vw 6vh;justify-content:space-between;position:relative;overflow:hidden">
+      <div class="half b-accent" style="padding:4.2vh 3.6vw 6vh;justify-content:space-between;position:relative;overflow:hidden">
         <canvas class="ascii-bg" aria-hidden="true"></canvas>
         <div class="chrome-min" style="margin-bottom:0;position:relative;z-index:1">
-          <div class="l">10 / 10</div>
-          <div class="r">CLOSING</div>
+          <div class="l"><span class="part-kicker">GROUP 2 · SYNTHESIS</span></div>
+          <div class="chrome-right">
+            <span class="speaker-badge">CLOSING · XINGJIAN TIAN</span>
+            <span class="slide-num-pill">10 / 10</span>
+          </div>
         </div>
 
         <div data-anim="manifesto" style="display:flex;flex-direction:column;gap:2.2vh;position:relative;z-index:1">
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.82);letter-spacing:.22em">GROUP 2 — TEAM PERCLIP</div>
-          <h2 style="font-family:var(--sans);font-size:min(5.6vw,9.8vh);line-height:.98;letter-spacing:-.03em;font-weight:200;color:var(--accent-on)">Verified Recall.<br/>Disciplined <span style="font-style:italic;font-weight:300">Delivery</span>.</h2>
-          <p style="font-family:var(--sans);font-size:max(min(16px,2.222vh),1.05vw);line-height:1.55;color:rgba(var(--accent-on-rgb),.88);font-weight:400;max-width:36ch;margin-top:1vh">Thank you. We now welcome questions from Dr. Nabil and our classmates.</p>
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.88);font-size:15px;font-weight:600;letter-spacing:.2em">GROUP 2 — TEAM PERCLIP</div>
+          <h2 style="font-family:var(--sans);font-size:min(5.8vw,10.2vh);line-height:.98;letter-spacing:-.03em;font-weight:200;color:var(--accent-on)">Verified Recall.<br/>Disciplined <span style="font-style:italic;font-weight:300">Delivery</span>.</h2>
+          <p style="font-family:var(--sans);font-size:max(min(21px,2.92vh),1.28vw);line-height:1.48;color:rgba(var(--accent-on-rgb),.92);font-weight:400;max-width:34ch;margin-top:.8vh">Thank you. We now welcome questions from Dr. Nabil and our classmates.</p>
         </div>
 
-        <div data-anim="signature" style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(var(--accent-on-rgb),.26);padding-top:2vh;position:relative;z-index:1">
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.72)">UECS6013 IT PROJECT MANAGEMENT</div>
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.72)">Q &amp; A OPEN</div>
+        <div data-anim="signature" style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(var(--accent-on-rgb),.3);padding-top:2vh;position:relative;z-index:1">
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.82);font-size:14px">UECS6013 IT PROJECT MANAGEMENT</div>
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.82);font-size:14px">Q &amp; A OPEN</div>
         </div>
       </div>
 
-      <div class="half" style="padding:5.6vh 3.6vw 6vh;justify-content:space-between">
-        <div class="chrome-min">
-          <div class="l">TAKEAWAYS</div>
-          <div class="r">03 PILLARS</div>
+      <div class="half" style="padding:4.2vh 3.6vw 6vh;justify-content:space-between">
+        <div class="chrome-min" style="margin-bottom:0">
+          <div class="l"><span class="part-kicker">THREE TAKEAWAYS</span></div>
+          <div class="r"><span class="slide-num-pill">GA #1 SUMMARY</span></div>
         </div>
 
         <div data-anim="rules" style="display:flex;flex-direction:column;gap:0">
           <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;color:var(--text-primary)">01</div>
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:.88;color:var(--text-primary)">01</div>
             <div>
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:max(min(18px,2.5vh),min(1.65vw,2.9vh));line-height:1.25;letter-spacing:-.015em;color:var(--text-primary);margin-bottom:1.2vh">Measured Organizational Value</h3>
-              <p style="font-family:var(--sans);font-size:max(min(16px,2.222vh),.96vw);line-height:1.55;color:var(--text-secondary);font-weight:400">4 of 5 users locating items in &le; 60s, evaluated with feedback, onboarding &amp; support costs.</p>
+              <h3 style="font-family:var(--sans);font-weight:600;font-size:max(min(25px,3.47vh),min(1.75vw,3.1vh));line-height:1.18;letter-spacing:-.015em;color:var(--text-primary);margin-bottom:1vh">Measured Organizational Value</h3>
+              <p class="card-copy" style="color:var(--text-secondary);opacity:1">4 of 5 staff locating items in &le; 60s, evaluated with user feedback, onboarding, and support costs.</p>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;color:var(--text-primary)">02</div>
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:.88;color:var(--text-primary)">02</div>
             <div>
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:max(min(18px,2.5vh),min(1.65vw,2.9vh));line-height:1.25;letter-spacing:-.015em;color:var(--text-primary);margin-bottom:1.2vh">Resilient Self-Hosted Scope</h3>
-              <p style="font-family:var(--sans);font-size:max(min(16px,2.222vh),.96vw);line-height:1.55;color:var(--text-secondary);font-weight:400">Android capture, cited RAG QA, strict exclusions, and sysadmin-verified RAG fallback.</p>
+              <h3 style="font-family:var(--sans);font-weight:600;font-size:max(min(25px,3.47vh),min(1.75vw,3.1vh));line-height:1.18;letter-spacing:-.015em;color:var(--text-primary);margin-bottom:1vh">Resilient Self-Hosted Scope</h3>
+              <p class="card-copy" style="color:var(--text-secondary);opacity:1">Android capture, source-cited RAG QA, clear exclusions, and sysadmin-verified offline fallback.</p>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle);border-bottom:2px solid var(--accent)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:.9;color:var(--accent-ink)">03</div>
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8vh);line-height:.88;color:var(--accent-ink)">03</div>
             <div>
-              <h3 style="font-family:var(--sans);font-weight:500;font-size:max(min(18px,2.5vh),min(1.65vw,2.9vh));line-height:1.25;letter-spacing:-.015em;color:var(--accent-ink);margin-bottom:1.2vh">Accountable 5-Member Governance</h3>
-              <p style="font-family:var(--sans);font-size:max(min(16px,2.222vh),.96vw);line-height:1.55;color:var(--text-secondary);font-weight:400">Signed Team Charter, 90h &amp; MYR 2,585 baseline, and 24-hour peer-review discipline.</p>
+              <h3 style="font-family:var(--sans);font-weight:600;font-size:max(min(25px,3.47vh),min(1.75vw,3.1vh));line-height:1.18;letter-spacing:-.015em;color:var(--accent-ink);margin-bottom:1vh">Accountable 5-Member Governance</h3>
+              <p class="card-copy" style="color:var(--text-secondary);opacity:1">Signed Team Charter, 90h &amp; MYR 2,585 baseline, and transparent 24-hour peer-review discipline.</p>
             </div>
           </div>
         </div>
 
-        <div data-anim="foot" class="t-meta" style="color:var(--text-helper);text-align:right">END OF BRIEFING · READY FOR QUESTIONS</div>
+        <div data-anim="foot" class="t-meta" style="color:var(--text-secondary);font-size:14px;font-weight:600;text-align:right">END OF BRIEFING &middot; READY FOR QUESTIONS</div>
       </div>
     </div>
   </div>
@@ -2289,6 +2552,31 @@
 </div>
 
 <div id="nav"></div>
+
+<!-- Interactive Web-Only Chapter Dock & Speaker Handover Curtain (hidden in PDF / Presenter / Preview) -->
+<div id="chapter-dock" role="navigation" aria-label="Speaker Chapters">
+  <button class="ch-btn" type="button" data-ch="0" data-slide="0">01 Xingjian</button>
+  <button class="ch-btn" type="button" data-ch="1" data-slide="2">02 Chunze</button>
+  <button class="ch-btn" type="button" data-ch="2" data-slide="4">03 Zhihua</button>
+  <button class="ch-btn" type="button" data-ch="3" data-slide="6">04 Shirong</button>
+  <button class="ch-btn" type="button" data-ch="4" data-slide="8">05 Shuai</button>
+  <button class="ch-btn" type="button" data-ch="5" data-slide="9">06 Closing</button>
+</div>
+<div id="speaker-curtain" aria-hidden="true">
+  <div class="sc-top">
+    <span>UECS6013 · GROUP 2 — TEAM PERCLIP</span>
+    <span id="sc-range">SLIDES 01–02</span>
+  </div>
+  <div class="sc-mid">
+    <span id="sc-part" class="sc-part">PART 01 · OPENING</span>
+    <div id="sc-name" class="sc-name">Xingjian Tian</div>
+    <div id="sc-role" class="sc-role">Team Leader · Problem Definition &amp; PerClip Architecture</div>
+  </div>
+  <div class="sc-bot">
+    <span>CLICK ANYWHERE OR PRESS &rarr; / SPACE TO CONTINUE</span>
+    <span>[C] TOGGLE CHAPTER CARD</span>
+  </div>
+</div>
 
 <!-- 演讲备注：替换示例页时同步替换，id 必须与 section[data-slide-id] 一致。 -->
 <script>
@@ -2302,7 +2590,7 @@ const SPEAKER_NOTES = [
     talk: [
       'Greet Dr. Nabil and classmates on behalf of Group 2 (Team PerClip)',
       'Introduce the selected Document Management System topic: PerClip RAG Document Management System',
-      'Preview two parts: Part 1 covers the Project Proposal; Part 2 covers the Team Charter'
+      'Preview the two-part structure and five-member handover roadmap visible along the bottom bar'
     ],
     transition: 'Advance to Slide 2 to explain the problem and PerClip solution',
     cue: 'Speak clearly; keep opening under 30 seconds before advancing'
@@ -2314,7 +2602,7 @@ const SPEAKER_NOTES = [
     minutes: 1.0,
     purpose: 'Explain why disconnected mobile files slow daily lookup and how self-hosted PerClip + cited RAG solves it',
     talk: [
-      'Walk through the three Android screens: capture Flash Note, Personal Library list, and original source detail',
+      'Walk through the three Android screens: Flash Note capture, Personal Library list, and Original Content source detail',
       'Highlight the core pain: PDFs, links, and field notes sit across disconnected phone folders',
       'State the measurable target: at least 4 of 5 users locating specified items unaided within 60 seconds, grounded in 7 peer-reviewed RAG and PMBOK references'
     ],
@@ -2354,14 +2642,14 @@ const SPEAKER_NOTES = [
     title: 'Appendix A Core Workflow & Pre-Release Safeguard',
     section: 'Speaker 3 · Lin Zhihua (Schedule & WBS Lead)',
     minutes: 0.8,
-    purpose: 'Explain the three operational workflow steps including cited verification and sysadmin fallback testing',
+    purpose: 'Explain the three operational workflow steps using the real PerClip UI previews, including cited verification and sysadmin fallback testing',
     talk: [
-      'Step 1 Capture & Archive: save PDFs, links, and notes into one self-hosted archive with an identifiable record',
-      'Step 2 Search & Verify: find documents via title search or RAG QA and jump directly to cited source passages',
-      'Step 3 Graceful Degradation: test with IT sysadmin before launch so saving and title search still work when RAG is unavailable'
+      'Step 1 Capture & Archive: Flash Note capture sends items into one self-hosted archive and returns an identifiable saved record',
+      'Step 2 Search & Verify: find items via title lookup or RAG QA and open original content directly for verification',
+      'Step 3 Graceful Degradation: separate Connection and RAGFlow checks verify before launch that saving and title search still work offline'
     ],
     transition: 'Advance to Slide 6 for Team PerClip skills, roles, and effort allocation',
-    cue: 'Highlight the blue Step 03 block as a pre-release resilience safeguard'
+    cue: 'Point to the blue Step 03 Connection vs RAGFlow check proof'
   },
   {
     id: 'team-skills-roles',
@@ -4139,5 +4427,131 @@ if(motion){
 }
 </script>
 
+
+<script>
+(function(){
+  const CHAPTERS = [
+    { id: 0, part: 'PART 01 · OPENING & SOLUTION', name: 'Xingjian Tian', role: 'Team Leader · Problem Statement, PerClip Prototype & MOV', range: 'SLIDES 01–02' },
+    { id: 1, part: 'PART 02 · STAKEHOLDERS & SCOPE', name: 'Li Chunze', role: 'Requirements & Scope Lead · Stakeholders, Value & Boundaries', range: 'SLIDES 03–04' },
+    { id: 2, part: 'PART 03 · WORKFLOW & TEAM', name: 'Lin Zhihua', role: 'Schedule & WBS Lead · Core Pipeline & Member Matrix', range: 'SLIDES 05–06' },
+    { id: 3, part: 'PART 04 · GOVERNANCE & COST', name: 'Tan Shirong', role: 'Cost & Risk Lead · Meeting Cadence, Channels & MYR 2,585', range: 'SLIDES 07–08' },
+    { id: 4, part: 'PART 05 · QUALITY & ETHICS', name: 'Zhang Shuai', role: 'Quality & Closure Lead · Rules, Fallback QA & References', range: 'SLIDE 09' },
+    { id: 5, part: 'CLOSING · SYNTHESIS & Q&A', name: 'Xingjian Tian', role: 'Team Leader · Three Pillars & Open Discussion', range: 'SLIDE 10' }
+  ];
+  const SLIDE_TO_CH = [0, 0, 1, 1, 2, 2, 3, 3, 4, 5];
+
+  const dock = document.getElementById('chapter-dock');
+  const curtain = document.getElementById('speaker-curtain');
+  const scPart = document.getElementById('sc-part');
+  const scName = document.getElementById('sc-name');
+  const scRole = document.getElementById('sc-role');
+  const scRange = document.getElementById('sc-range');
+  const chBtnHint = document.getElementById('ppt-chapter-btn');
+  const nav = document.getElementById('nav');
+  if (!dock || !curtain || !nav) return;
+
+  let currentSlide = Math.max(0, Number(window.__currentSlideIndex) || 0);
+  let lastCh = SLIDE_TO_CH[currentSlide] ?? 0;
+  let timer = null;
+  let initialized = false;
+
+  function renderDock(slideIdx){
+    const ch = SLIDE_TO_CH[slideIdx] ?? 0;
+    dock.querySelectorAll('.ch-btn').forEach((b, i) => b.classList.toggle('is-active', i === ch));
+  }
+
+  function showCurtain(ch, autoHideMs){
+    if (document.body.classList.contains('ppt-presenter') ||
+        document.body.classList.contains('ppt-preview') ||
+        document.body.classList.contains('ppt-audience')) return;
+    const meta = CHAPTERS[ch] || CHAPTERS[0];
+    scPart.textContent = meta.part;
+    scName.textContent = meta.name;
+    scRole.textContent = meta.role;
+    scRange.textContent = meta.range;
+    curtain.classList.add('is-visible');
+    curtain.setAttribute('aria-hidden', 'false');
+    clearTimeout(timer);
+    if (autoHideMs > 0) {
+      timer = setTimeout(hideCurtain, autoHideMs);
+    }
+  }
+
+  function hideCurtain(){
+    clearTimeout(timer);
+    curtain.classList.remove('is-visible');
+    curtain.setAttribute('aria-hidden', 'true');
+  }
+
+  function syncFromNav(){
+    const dots = [...nav.querySelectorAll('.dot')];
+    const activeIdx = dots.findIndex(d => d.classList.contains('active'));
+    if (activeIdx < 0) return;
+    const prevSlide = currentSlide;
+    currentSlide = activeIdx;
+    renderDock(activeIdx);
+    const nextCh = SLIDE_TO_CH[activeIdx] ?? 0;
+    if (!initialized) {
+      initialized = true;
+      lastCh = nextCh;
+      return;
+    }
+    if (nextCh !== lastCh) {
+      lastCh = nextCh;
+      // Show brief handover curtain on interactive chapter entry (when low-power is off)
+      if (!window.__lowPowerMode && Math.abs(activeIdx - prevSlide) <= 2) {
+        showCurtain(nextCh, 1650);
+      } else {
+        hideCurtain();
+      }
+    }
+  }
+
+  new MutationObserver(syncFromNav).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  dock.querySelectorAll('.ch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.slide);
+      const dots = nav.querySelectorAll('.dot');
+      if (dots[target]) {
+        hideCurtain();
+        // Mark lastCh so jumping directly via dock lands cleanly on slide; press [C] anytime for curtain
+        lastCh = SLIDE_TO_CH[target] ?? 0;
+        dots[target].click();
+      }
+    });
+  });
+
+  curtain.addEventListener('click', hideCurtain);
+
+  chBtnHint?.addEventListener('click', () => {
+    if (curtain.classList.contains('is-visible')) hideCurtain();
+    else showCurtain(SLIDE_TO_CH[currentSlide] ?? 0, 0);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('ppt-presenter') ||
+        document.body.classList.contains('ppt-preview') ||
+        document.body.classList.contains('ppt-audience')) return;
+    if (curtain.classList.contains('is-visible')) {
+      if (['ArrowRight', 'ArrowLeft', ' ', 'Escape', 'Enter'].includes(e.key) || e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        e.stopPropagation();
+        hideCurtain();
+        return;
+      }
+    }
+    if (e.key && e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (curtain.classList.contains('is-visible')) hideCurtain();
+      else showCurtain(SLIDE_TO_CH[currentSlide] ?? 0, 0);
+    }
+  }, true);
+
+  renderDock(currentSlide);
+  syncFromNav();
+})();
+</script>
 </body>
 </html>
