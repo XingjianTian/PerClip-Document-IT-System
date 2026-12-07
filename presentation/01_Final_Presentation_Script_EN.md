@@ -90,9 +90,9 @@ Our planned effort totals **90 person-hours**, balanced at **18 hours per member
 #### [SLIDE 7 · `meeting-schedule` · 0.8 min]
 > *[Action: Advance to Slide 7 as Tan Shirong begins.]*
 
-"Thank you, Zhihua. I am Tan Shirong, Cost and Risk Lead. Slide 7 summarizes our agreed meeting cadence, all held at 20:00 Malaysia Time.
+"Thank you, Zhihua. I am Tan Shirong, Cost and Risk Lead. Slide 7 summarizes our standard five-stage governance cadence, with all sessions set at 20:00 Malaysia Time.
 
-We completed our **Project Kickoff on November 13** to confirm scope and roles, followed by **Gate Review 1 on November 18** to freeze the Proposal and Team Charter before the November 20 submission. Throughout the project, we hold **Thursday 20:00 Weekly Syncs** as needed for milestone tracking and blockers, followed by **Gate Review 2 on December 4** for schedule and cost verification, and our **Presentation Rehearsal on December 9**.
+Our team governance follows five sequential steps: a **Project Kickoff** to align scope, roles, and channels; **Thursday Weekly Syncs** as needed to track progress and resolve blockers; **Gate Review 1** to freeze the Task 1 Proposal and Team Charter baseline; **Gate Review 2** to confirm Task 2 Project Charter readiness; and a full five-member **Rehearsal** and Q&A check ahead of presentation delivery.
 
 To keep meetings concise, members share status updates 12 hours in advance, and every decision is logged with a named action owner and due date."
 
@@ -114,7 +114,7 @@ On the resource side, our planned phase-by-phase budget estimate is **MYR 2,585*
 
 "Thank you, Shirong. I am Zhang Shuai, Quality and Closure Lead. Slide 9 presents the Team Rules in Section 8 of our charter, our quality checks, and our reference base.
 
-First, our **Goals** anchor around three course milestones—November 20, December 8, and December 10—keeping initial scope focused on retrieval speed, outage resilience, and IT handover. Second, our **Values** emphasize individual accountability and constructive peer review within 24 hours grounded in actual metrics and costs. Third, under **Ethics and Privacy**, we commit to honest capability reporting, strict APA seventh attribution, and keeping API keys, credentials, and private user documents strictly out of shared repositories. Fourth, **Operational Rules** enforce consensus change control, immediate delay notification with recovery plans, and documented leader escalation for unresolved conflicts.
+First, our **Goals** commit us to delivering Task 1, Task 2, and our group presentations on schedule with full participation, keeping initial scope focused on retrieval speed, outage resilience, and IT handover. Second, our **Values** emphasize individual accountability and constructive peer review within 24 hours grounded in actual metrics and costs. Third, under **Ethics and Privacy**, we commit to honest capability reporting, strict APA seventh attribution, and keeping API keys, credentials, and private user documents strictly out of shared repositories. Fourth, **Operational Rules** enforce consensus change control, immediate delay notification with recovery plans, and documented leader escalation for unresolved conflicts.
 
 Fifth, highlighted in blue, **Verification and Handover** requires comparative PerClip versus folder timing tests, pre-launch sysadmin checks when RAG is offline, and complete IT handover documentation. Finally, cell 6 lists our **seven peer-reviewed and PMBOK foundations**, including Lewis et al. (2020), PMI (2021), Gao et al. (2023), and recent RAG verification studies. I now hand back to Xingjian for our closing summary."
 

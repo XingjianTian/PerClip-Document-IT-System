@@ -2053,8 +2053,8 @@
 
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:3.6vh;padding-bottom:3vh">
       <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-cat" style="color:var(--accent-ink-inverse)">MEETING CADENCE (MYT / UTC+8)</div>
-        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--paper)">Fixed-Time Gates &amp; Weekly Sync</h2>
+        <div class="t-cat" style="color:var(--accent-ink-inverse)">MEETING CADENCE (20:00 MYT / UTC+8)</div>
+        <h2 style="font-family:var(--sans);font-weight:200;font-size:min(4.8vw,8.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--paper)">Standard Gates &amp; Weekly Sync</h2>
       </div>
 
       <div class="timeline-h">
@@ -2062,52 +2062,52 @@
           <div class="th-node up">
             <span class="dot"></span>
             <div class="label">
-              <div class="yr">13 NOV · 20:00</div>
+              <div class="yr">STAGE 01 · KICKOFF</div>
               <div class="name">Project Kickoff</div>
-              <div class="desc">Align scope &amp; confirm team roles</div>
+              <div class="desc">Align scope, roles &amp; channels</div>
             </div>
           </div>
 
           <div class="th-node down">
             <span class="dot"></span>
             <div class="label">
-              <div class="yr">18 NOV · 20:00</div>
-              <div class="name">Gate Review 1</div>
-              <div class="desc">Proposal &amp; Charter freeze for 20 Nov</div>
+              <div class="yr">STAGE 02 · THU 20:00</div>
+              <div class="name">Weekly Sync</div>
+              <div class="desc">As needed · progress &amp; blockers</div>
             </div>
           </div>
 
           <div class="th-node up accent">
             <span class="dot"></span>
             <div class="label">
-              <div class="yr">THU · 20:00 MYT</div>
-              <div class="name">Weekly Sync</div>
-              <div class="desc">As needed · blockers &amp; milestones</div>
+              <div class="yr">STAGE 03 · TASK 1</div>
+              <div class="name">Gate Review 1</div>
+              <div class="desc">Freeze Proposal &amp; Team Charter</div>
             </div>
           </div>
 
           <div class="th-node down">
             <span class="dot"></span>
             <div class="label">
-              <div class="yr">4 DEC · 20:00</div>
+              <div class="yr">STAGE 04 · TASK 2</div>
               <div class="name">Gate Review 2</div>
-              <div class="desc">Review Task 2 schedule &amp; cost</div>
+              <div class="desc">Readiness review: Project Charter</div>
             </div>
           </div>
 
           <div class="th-node up">
             <span class="dot"></span>
             <div class="label">
-              <div class="yr">9 DEC · 20:00</div>
+              <div class="yr">STAGE 05 · DELIVERY</div>
               <div class="name">Rehearsal</div>
-              <div class="desc">Run-through before 10 Dec</div>
+              <div class="desc">5-member dry run &amp; Q&amp;A check</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="t-meta" style="color:rgba(var(--paper-rgb),.65);border-top:1px solid rgba(var(--paper-rgb),.18);padding-top:1.8vh">
-        PREPARATION DISCIPLINE: STATUS UPDATES SHARED 12 HOURS BEFORE SYNC · DECISIONS RECORDED WITH ACTION OWNER &amp; DUE DATE
+        ALL SESSIONS AT 20:00 MYT (UTC+8) · STATUS UPDATES SHARED 12 HOURS AHEAD · DECISIONS LOGGED WITH OWNER &amp; DUE DATE
       </div>
     </div>
   </div>
@@ -2188,7 +2188,7 @@
         <article class="sub-card" style="background:var(--paper)">
           <div class="nb-corner">01 · GOALS</div>
           <h3 class="ttl">Clear Targets</h3>
-          <p class="desc">Task 1 (20 Nov), Task 2 (8 Dec), Presentation (10 Dec); initial scope stays centered on the 60s target, fallback &amp; handover.</p>
+          <p class="desc">Deliver Task 1 (Proposal &amp; Charter), Task 2 (Project Charter), and group presentations on schedule; focus on 60s speed, fallback &amp; handover.</p>
         </article>
 
         <article class="sub-card" style="background:var(--paper)">
@@ -2379,17 +2379,17 @@ const SPEAKER_NOTES = [
   },
   {
     id: 'meeting-schedule',
-    title: 'Meeting Schedule & Gate Review Cadence',
+    title: 'Standard Governance Cadence & Weekly Sync',
     section: 'Speaker 4 · Tan Shirong (Cost & Risk Lead)',
     minutes: 0.8,
-    purpose: 'Present the chronological 20:00 MYT gate reviews, weekly sync cadence, and meeting prep discipline',
+    purpose: 'Present the standard five-stage 20:00 MYT governance cadence, weekly syncs, and meeting prep discipline',
     talk: [
-      'Cover all five scheduled milestones at 20:00 MYT: Kickoff (13 Nov), Gate Review 1 (18 Nov), Weekly Sync (Thursdays as needed), Gate Review 2 (4 Dec), and Rehearsal (9 Dec)',
+      'Walk through the five governance stages all set at 20:00 MYT: Project Kickoff, Thursday Weekly Syncs as needed, Gate Review 1 for Proposal and Team Charter, Gate Review 2 for Project Charter readiness, and full Rehearsal ahead of presentation delivery',
       'Highlight preparation rule: status updates posted 12 hours before syncs',
       'Note that all meeting decisions are logged with explicit action owners and due dates'
     ],
     transition: 'Advance to Slide 8 for venues, communication SLAs, and cost baseline',
-    cue: 'Keep each timeline node to one crisp sentence'
+    cue: 'Keep each governance stage to one crisp sentence'
   },
   {
     id: 'locations-comms',
@@ -2412,7 +2412,7 @@ const SPEAKER_NOTES = [
     minutes: 1.2,
     purpose: 'Cover Charter Section 8 team goals, values, data privacy ethics, escalation rules, quality checks, and 7 APA references',
     talk: [
-      'State goals & values: milestones (20 Nov, 8 Dec, 10 Dec), accountability, and constructive 24-hour peer review grounded in metrics and costs',
+      'State goals & values: deliver Task 1 (Proposal & Charter), Task 2 (Project Charter), and group presentations on schedule with constructive 24-hour peer review grounded in metrics and costs',
       'Highlight strict ethics & privacy: honest reporting, APA 7th citation, and zero API keys or private data in shared repos',
       'Explain verification & closure: comparative retrieval speed tests, pre-launch RAG outage check with sysadmin, and IT handover',
       'Confirm charter sign-off by all 5 members and list our 7 academic & PMBOK 7th ed. references'

@@ -10,7 +10,7 @@
    - 涉及 `4/5 用户 ≤ 60 秒`、`90 人时（每人 18 小时）`、`MYR 2,585 成本基线` 时，明确表述为 **计划目标 / 估算基线（Target / Planned Baseline）**，不宣称已完成实测或实际花费。
    - **4 类真实产品干系人**：终端用户（部门职员）、开发团队、IT 运维（系统管理员）、项目发起人（管理层）。讲师与本班同学不作为产品运行干系人。
    - **5 名成员真实技能与交叉互审职责**：全部已在 11 月 18–19 日签署版 `Team Charter` 确认完毕（Xingjian Tian、Li Chunze、Lin Zhihua、Tan Shirong、Zhang Shuai）。
-   - **会议与沟通机制**：全员约定在 **20:00 MYT (UTC+8)** 开会（Kickoff 11/13、Gate 1 11/18、每周四按需 Sync、Gate 2 12/4、Rehearsal 12/9）；地点线上 `Google Meet` + 线下 `UTM FC 5 楼会议室` + `Google Docs / GitHub`；日常 `WeChat`，追踪 `GitHub Issues`，常规 24h / 紧急当日响应。
+   - **会议与沟通机制**：全员约定在 **20:00 MYT (UTC+8)** 开会，采用标准五阶段治理流程（`Kickoff → 周四按需 Sync → Gate Review 1 → Gate Review 2 → 汇报前 Rehearsal`）；地点线上 `Google Meet` + 线下 `UTM FC 5 楼会议室` + `Google Docs / GitHub`；日常 `WeChat`，追踪 `GitHub Issues`，常规 24h / 紧急当日响应。
 
 ## 二、 明日现场硬性要求（2026-12-08）
 
