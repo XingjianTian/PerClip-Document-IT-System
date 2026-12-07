@@ -18,9 +18,10 @@ For UTM UECS6013 **Group 2 — Team PerClip** (*PerClip RAG Document Management 
 ## 2. Hard Rules for Tomorrow's Presentation (2026-12-08)
 
 1. **All 5 members must speak**: Opening/Closing (Xingjian Tian) -> Li Chunze -> Lin Zhihua -> Tan Shirong -> Zhang Shuai -> Xingjian Tian closing.
-2. **Duration strictly under 10 minutes**: The 10-slide script targets **8.6 minutes** (~1,205 spoken English words at ~140 wpm), leaving safe handover margin.
+2. **Duration strictly under 10 minutes**: The updated 10-slide script targets **~1,090 spoken words (~7.8 min)** plus the **30-second live product UI concept video on Slide 2** (~8.5 minutes total), leaving safe handover margin.
 3. **Reading aloud is permitted**: Speak clearly at steady pace directly from the [English Script](01_Final_Presentation_Script_EN.md) or built-in HTML Presenter Mode (`P`).
-4. **Slide Upload**: Upload the exported PDF (`Task1-Group2-Presentation-PerClip.pdf`) to the UTM e-learning platform per Dr. Nabil's WhatsApp instruction.
+4. **Drop-In 30s Demo Video (`media/perclip-demo.mp4`)**: Place the <=30s MP4 screen recording at `presentation/slides/media/perclip-demo.mp4`. Slide 2 auto-detects and plays it muted on entry (press `V` for full-screen theater toggle), while keeping the 3-screenshot image visible as fallback when absent or during PDF export.
+5. **Slide Upload**: Upload the exported PDF (`Task1-Group2-Presentation-PerClip.pdf`) to the UTM e-learning platform per Dr. Nabil's WhatsApp instruction.
 
 ## 3. Running the Presentation Deck (`presentation/slides/index.html`)
 

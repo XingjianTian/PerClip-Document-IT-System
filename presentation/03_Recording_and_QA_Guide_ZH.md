@@ -14,10 +14,11 @@
 
 ## 二、 明日现场硬性要求（2026-12-08）
 
-1. **全员 5 人都要开口**：出场顺序 `Xingjian Tian（开场 1–2 页）→ Li Chunze（3–4 页）→ Lin Zhihua（5–6 页）→ Tan Shirong（7–8 页）→ Zhang Shuai（第 9 页）→ Xingjian Tian（第 10 页收尾）`。
-2. **总时长严禁超过 10 分钟**：新版 10 页讲稿设计为 **8.6 – 8.8 分钟**（1,234 英文词），预留约 1.2 分钟交接余量。
+1. **全员 5 人都要开口**：出场顺序 `Xingjian Tian（开场 1–2 页含 30s 视频）→ Li Chunze（3–4 页）→ Lin Zhihua（5–6 页）→ Tan Shirong（7–8 页）→ Zhang Shuai（第 9 页）→ Xingjian Tian（第 10 页收尾）`。
+2. **总时长严禁超过 10 分钟**：新版 10 页讲稿为 **~1,090 英文词（~7.8–8.0 分钟口播）+ 第 2 页 30 秒产品演示视频**，合计约 **8.5 分钟**，预留约 1.5 分钟缓冲。
 3. **允许照稿朗读**：未要求背诵脱稿，只要提前看熟术语读音并控制节奏即可。
-4. **平台上传**：将导出的 `Task1-Group2-Presentation-PerClip.pdf` 上传到 UTM e-learning 平台。
+4. **第 2 页 30 秒视频自动占位**：将 `perclip-demo.mp4` 放入 `presentation/slides/media/` 后，网页翻到第 2 页会自动在右侧激活并播放该视频（按 `V` 键可影院级放大/缩小）；未放视频时或打印 PDF 时自动回退为 3 张静态截图。
+5. **平台上传**：将导出的 `Task1-Group2-Presentation-PerClip.pdf` 上传到 UTM e-learning 平台。
 
 ## 三、 幻灯片与演讲者模式用法
 

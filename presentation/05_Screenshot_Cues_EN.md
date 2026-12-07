@@ -6,8 +6,8 @@ These cues map directly to `presentation/slides/index.html` and `Task1-Group2-Pr
 
 | Slide | Title & Visual Layout | Speaker | Exact Advance / Visual Cue |
 |---:|---|---|---|
-| **01** | **Cover** (`SWISS-COVER-ASCII` · IKB Blue) | **Xingjian Tian** | Open on Slide 1 at start. Read team name, all 5 members, project title, and 2-part preview. |
-| **02** | **Problem & Product Hero** (`S22` · 3 Android Screens) | **Xingjian Tian** | Advance immediately after "...signed Team Charter governing roles, schedule, communication, and quality." Briefly point out Capture (`01-02`), Library (`02-01`), and Source Detail (`02-05`) screens + `4/5`, `<= 60s`, `7 refs`. |
+| **01** | **Cover** (`SWISS-COVER-ASCII` · IKB Blue) | **Xingjian Tian** | Open cleanly (~25s): team name, 5 members, and direct transition into the problem & walkthrough. |
+| **02** | **Problem, 30s Demo Video & MOV** (`S22` · Right Video/3-Screen Stage) | **Xingjian Tian** | Advance immediately after *"...quick prototype walkthrough."* Video `media/perclip-demo.mp4` auto-plays muted on the right (press `[V]` for full-screen theater, `[V]` to return). Narrate Capture -> Library -> Cited RAG, then land `4/5 <= 60s` + 7 refs. |
 | **03** | **Four Real-World Stakeholders** (`S19` · Dark 4 Cards) | **Li Chunze** | Advance on handover *"I will now hand over to Li Chunze..."* Highlight the 4 operational stakeholders and PMBOK 7th ed. value evaluation. |
 | **04** | **Scope Boundaries** (`S08` · Duo Compare) | **Li Chunze** | Advance right after *"...before authorizing broader rollout."* Compare left **In Scope (4)** vs. right **Out of Scope (4)**. |
 | **05** | **Appendix A Core Workflow** (`S05` · 3 Pipeline Blocks) | **Lin Zhihua** | Advance on handover *"I will now hand over to Lin Zhihua..."* Emphasize Step 03 blue block (Sysadmin Graceful Degradation). |

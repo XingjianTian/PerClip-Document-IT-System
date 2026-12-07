@@ -1844,6 +1844,53 @@
   body.ppt-presenter #speaker-curtain,body.ppt-preview #speaker-curtain,body.ppt-audience #speaker-curtain,
   body.low-power #speaker-curtain{display:none!important}
 
+  
+  /* ============ Slide 2 Drop-In 30s Demo Video Stage & Theater Overlay ============ */
+  #demo-video-stage{
+    display:none;
+    position:absolute;right:4.5vw;top:2.2vh;bottom:2.2vh;
+    aspect-ratio:16/9;max-width:49vw;
+    background:var(--ink);border:2px solid var(--accent);
+    flex-direction:column;overflow:hidden;z-index:5
+  }
+  #demo-video-stage.is-ready{display:flex}
+  #demo-video-stage video,
+  #video-theater video{
+    width:100%;height:100%;object-fit:contain;display:block;background:#0a0a0a;flex:1;min-height:0
+  }
+  .video-ctrl-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:5px 10px;background:var(--ink);color:var(--paper);
+    border-top:1px solid rgba(var(--paper-rgb),.22);flex:0 0 auto
+  }
+  .video-tag{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+    color:var(--accent-ink-inverse);text-transform:uppercase
+  }
+  .video-btns{display:flex;gap:5px}
+  .v-btn{
+    appearance:none;border:1px solid rgba(var(--paper-rgb),.32);border-radius:0;
+    background:transparent;color:var(--paper);padding:3px 8px;
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;
+    cursor:pointer;text-transform:uppercase
+  }
+  .v-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+
+  #video-theater{
+    position:fixed;inset:0;z-index:72;
+    display:none;flex-direction:column;justify-content:center;align-items:center;
+    padding:4vh 5vw 7vh;background:rgba(10,10,10,.96)
+  }
+  #video-theater.is-open{display:flex}
+  #video-theater .theater-frame{
+    width:100%;max-width:1440px;flex:1;min-height:0;
+    display:flex;flex-direction:column;border:2px solid var(--accent);background:#0a0a0a
+  }
+  body.ppt-presenter #demo-video-stage,body.ppt-preview #demo-video-stage,body.ppt-audience #demo-video-stage,
+  body.ppt-presenter #video-theater,body.ppt-preview #video-theater,body.ppt-audience #video-theater{
+    display:none!important
+  }
+
   @page{size:16in 9in;margin:0}
   @media print{
     *,*::before,*::after{
@@ -1856,7 +1903,7 @@
       width:16in!important;height:auto!important;overflow:visible!important;
       margin:0!important;padding:0!important;background:var(--paper)!important;
     }
-    canvas.bg,#nav,#hint,#chapter-dock,#speaker-curtain,#ppt-presenter,#ppt-audience-ink,#ppt-audience-cover,#overview,#ppt-overview{
+    canvas.bg,#nav,#hint,#chapter-dock,#speaker-curtain,#demo-video-stage,#video-theater,#ppt-presenter,#ppt-audience-ink,#ppt-audience-cover,#overview,#ppt-overview{
       display:none!important;
     }
     #deck{
@@ -1975,6 +2022,17 @@
     </div>
     <div data-anim="img" style="position:relative;flex:0 0 51%;overflow:hidden;background:var(--grey-1)">
       <img src="images/02-perclip-prototype-21x9.png" data-image-slot="s22-hero-21x9" alt="PerClip Android screens showing Flash Note capture, personal library list, and original content detail" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center">
+      <div id="demo-video-stage" aria-label="PerClip UI Prototype Demo Video">
+        <video id="perclip-demo-video" src="media/perclip-demo.mp4" poster="images/02-perclip-prototype-21x9.png" playsinline muted preload="metadata"></video>
+        <div class="video-ctrl-bar">
+          <span class="video-tag">DEMO VIDEO · CONCEPT UI</span>
+          <div class="video-btns">
+            <button id="v-play-btn" class="v-btn" type="button">PLAY</button>
+            <button id="v-mute-btn" class="v-btn" type="button">UNMUTE</button>
+            <button id="v-expand-btn" class="v-btn" type="button">[V] THEATER</button>
+          </div>
+        </div>
+      </div>
       <div data-anim="title-block" style="position:absolute;left:5vw;top:6.5vh;background:var(--paper);padding:2.6vh 2.6vw;max-width:35vw">
         <div style="font-family:var(--sans);font-weight:200;font-size:min(4.2vw,7.4vh);line-height:1.02;letter-spacing:-.035em;color:var(--text-primary)">
           Scattered Files.<br>Unified Recall.
@@ -2577,6 +2635,18 @@
     <span>[C] TOGGLE CHAPTER CARD</span>
   </div>
 </div>
+<div id="video-theater" aria-hidden="true">
+  <div class="theater-frame">
+    <div class="video-ctrl-bar">
+      <span class="video-tag">PERCLIP PRODUCT DEMO · PRESS [V] OR ESC TO RETURN</span>
+      <div class="video-btns">
+        <button id="vt-play-btn" class="v-btn" type="button">PAUSE</button>
+        <button id="vt-mute-btn" class="v-btn" type="button">UNMUTE</button>
+        <button id="vt-close-btn" class="v-btn" type="button">[V] EXIT</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- 演讲备注：替换示例页时同步替换，id 必须与 section[data-slide-id] 一致。 -->
 <script>
@@ -2585,143 +2655,141 @@ const SPEAKER_NOTES = [
     id: 'cover',
     title: 'PerClip RAG Document Management System — Opening',
     section: 'Speaker 1 · Xingjian Tian (Team Leader)',
-    minutes: 0.5,
-    purpose: 'Introduce Group 2 (Team PerClip), all five members, and the GA #1 presentation structure',
+    minutes: 0.4,
+    purpose: 'Introduce Group 2 (Team PerClip), all five members, and the GA #1 presentation structure before the Slide 2 demo',
     talk: [
       'Greet Dr. Nabil and classmates on behalf of Group 2 (Team PerClip)',
-      'Introduce the selected Document Management System topic: PerClip RAG Document Management System',
-      'Preview the two-part structure and five-member handover roadmap visible along the bottom bar'
+      'Introduce our Document Management System topic: PerClip RAG Document Management System',
+      'Preview Part 1 (Project Proposal + 30s live UI prototype demo) and Part 2 (signed Team Charter)'
     ],
-    transition: 'Advance to Slide 2 to explain the problem and PerClip solution',
-    cue: 'Speak clearly; keep opening under 30 seconds before advancing'
+    transition: 'Advance to Slide 2 immediately to run the 30-second PerClip UI concept demo',
+    cue: 'Keep intro crisp under 25 seconds so Slide 2 demo starts right away'
   },
   {
     id: 'problem-product',
-    title: 'Scattered Files & PerClip Architecture',
+    title: 'Problem, 30s UI Concept Demo & MOV Target',
     section: 'Speaker 1 · Xingjian Tian (Team Leader)',
-    minutes: 1.0,
-    purpose: 'Explain why disconnected mobile files slow daily lookup and how self-hosted PerClip + cited RAG solves it',
+    minutes: 1.4,
+    purpose: 'Introduce the mobile-file scattering problem, narrate the 30-second PerClip UI concept video, and anchor the 4/5 <= 60s target',
     talk: [
-      'Walk through the three Android screens: Flash Note capture, Personal Library list, and Original Content source detail',
-      'Highlight the core pain: PDFs, links, and field notes sit across disconnected phone folders',
-      'State the measurable target: at least 4 of 5 users locating specified items unaided within 60 seconds, grounded in 7 peer-reviewed RAG and PMBOK references'
+      'Explain the problem: staff save PDFs, links, and notes across disconnected mobile folders',
+      '[PLAY 30s DEMO VIDEO · KEY V] Narrate the UI concept flow: Flash Note capture into a self-hosted archive -> quick title/topic lookup -> RAG QA verified via source passages',
+      'Clarify this is a concept UI walkthrough (not completed production metrics) anchored to our target of 4 of 5 users locating documents within 60 seconds and 7 references'
     ],
-    transition: 'Hand over to Li Chunze for stakeholders, value evaluation, and scope',
-    cue: 'Point once to the three mobile screens on the right side'
+    transition: 'Hand over to Li Chunze for stakeholders, value evaluation, and scope boundaries',
+    cue: 'Press [V] on Slide 2 if demo video needs theater focus; watch 30s timer'
   },
   {
     id: 'stakeholders-value',
     title: 'Four Real-World Product Stakeholders & MOV',
     section: 'Speaker 2 · Li Chunze (Requirements & Scope Lead)',
-    minutes: 0.9,
-    purpose: 'Present the four operational stakeholders and how PMBOK 7th ed. guides sponsor rollout decisions',
+    minutes: 0.85,
+    purpose: 'Connect from the PerClip demo to our four operational stakeholders and PMBOK 7th ed. value evaluation',
     talk: [
-      'Identify the four product stakeholders: End Users, Development Team, IT Operations, and Project Sponsor',
-      'Explain how retrieval speed is tested by comparing PerClip against standard folder lookups',
-      'Note that under PMBOK Guide 7th ed., the sponsor reviews speed alongside feedback, onboarding effort, and ongoing support costs before broader rollout'
+      'Connect from Xingjian demo to the four product stakeholders: End Users, Development Team, IT Operations, and Project Sponsor',
+      'Explain comparative retrieval timing: PerClip vs. standard folder lookup on representative daily tasks',
+      'Highlight PMBOK Guide 7th ed.: sponsor checks speed alongside user feedback, onboarding effort, and ongoing support costs'
     ],
-    transition: 'Advance to Slide 4 to clarify initial release scope boundaries',
-    cue: 'Emphasize that lecturer and teammates are course participants, not product stakeholders'
+    transition: 'Advance to Slide 4 to contrast initial scope against excluded items',
+    cue: 'Clarify course lecturer and peers are outside product stakeholders'
   },
   {
     id: 'scope-boundaries',
     title: 'Initial Release Scope vs. Deferred Exclusions',
     section: 'Speaker 2 · Li Chunze (Requirements & Scope Lead)',
-    minutes: 0.9,
+    minutes: 0.85,
     purpose: 'Contrast the four committed initial deliverables with the four explicitly deferred items',
     talk: [
-      'Walk through In Scope: Android capture + self-hosted archiving, title search + source-cited RAG QA, onboarding/backup/IT handover, and offline RAG fallback testing',
-      'Walk through Out of Scope: iOS client, multi-tenant cloud hosting, enterprise-wide SSO, and bulk migration of external archives',
-      'Explain how strict exclusions protect schedule feasibility for a five-person postgraduate team'
+      'Walk through In Scope: Android capture + self-hosted archiving, title search + cited RAG QA, onboarding/backup/IT handover, and sysadmin RAG outage testing',
+      'Walk through Out of Scope: iOS client, multi-tenant cloud hosting, enterprise SSO, and legacy archive bulk migration',
+      'Emphasize strict scope control protects our 90-person-hour team budget'
     ],
-    transition: 'Hand over to Lin Zhihua for workflow design and team role assignments',
-    cue: 'Keep pace crisp between left and right columns'
+    transition: 'Hand over to Lin Zhihua to map the demo into our Appendix A pipeline and team roles',
+    cue: 'Keep bullet delivery crisp'
   },
   {
     id: 'core-workflow',
     title: 'Appendix A Core Workflow & Pre-Release Safeguard',
     section: 'Speaker 3 · Lin Zhihua (Schedule & WBS Lead)',
     minutes: 0.8,
-    purpose: 'Explain the three operational workflow steps using the real PerClip UI previews, including cited verification and sysadmin fallback testing',
+    purpose: 'Translate the interface walkthrough into the three Appendix A stages and sysadmin outage test',
     talk: [
-      'Step 1 Capture & Archive: Flash Note capture sends items into one self-hosted archive and returns an identifiable saved record',
-      'Step 2 Search & Verify: find items via title lookup or RAG QA and open original content directly for verification',
-      'Step 3 Graceful Degradation: separate Connection and RAGFlow checks verify before launch that saving and title search still work offline'
+      'Step 1 Capture & Archive: Android client records PDFs, web links, and notes into the self-hosted archive with identifiable confirmation',
+      'Step 2 Search & Verify: combine title search and RAG QA with direct links back to original passages',
+      'Step 3 Graceful Degradation: separate Connection and RAGFlow checks verify before release that saving and title search stay up when RAG is offline'
     ],
-    transition: 'Advance to Slide 6 for Team PerClip skills, roles, and effort allocation',
-    cue: 'Point to the blue Step 03 Connection vs RAGFlow check proof'
+    transition: 'Advance to Slide 6 for member roles, skills, and peer-review assignments',
+    cue: 'Point to the blue Step 03 Connection vs RAGFlow screen'
   },
   {
     id: 'team-skills-roles',
     title: 'Team PerClip Roles, Skills & Peer-Review Matrix',
     section: 'Speaker 3 · Lin Zhihua (Schedule & WBS Lead)',
-    minutes: 0.9,
-    purpose: 'Demonstrate all five members contribute verified skills, deliverables, cross-review duties, and balanced effort',
+    minutes: 0.85,
+    purpose: 'Show all five members contribute verified skills, deliverables, paired peer review, and equal 18h effort',
     talk: [
-      'Summarize each member role: Xingjian Tian (Integration/Leader), Li Chunze (Scope/MOV), Lin Zhihua (WBS/RAG), Tan Shirong (Cost/Risk), and Zhang Shuai (QA/Handover)',
-      'Explain that each member owns a paired peer-review responsibility so no deliverable goes unchecked',
-      'State the balanced 90 person-hour baseline (18 hours per member across 4 phases) and 5/5 charter signatures on 18–19 Nov'
+      'Name each lead role and peer-review pairing across all five members (Xingjian, Chunze, Zhihua, Shirong, Shuai)',
+      'Highlight that every deliverable has an independent peer-review owner',
+      'State balanced 90 person-hours (18h/member across 4 phases) and 5/5 charter sign-off on 18–19 Nov'
     ],
-    transition: 'Hand over to Tan Shirong for meeting cadence, venues, communication, and cost baseline',
-    cue: 'Gesture across all six cards showing balanced 18h/member ownership'
+    transition: 'Hand over to Tan Shirong for standard governance cadence, venues, and MYR 2,585 cost baseline',
+    cue: 'Highlight the blue 90 Hours / 5/5 signed card'
   },
   {
     id: 'meeting-schedule',
     title: 'Standard Governance Cadence & Weekly Sync',
     section: 'Speaker 4 · Tan Shirong (Cost & Risk Lead)',
-    minutes: 0.8,
-    purpose: 'Present the standard five-stage 20:00 MYT governance cadence, weekly syncs, and meeting prep discipline',
+    minutes: 0.75,
+    purpose: 'Present the five-stage 20:00 MYT governance cadence, weekly syncs, and 12h prep discipline',
     talk: [
-      'Walk through the five governance stages all set at 20:00 MYT: Project Kickoff, Thursday Weekly Syncs as needed, Gate Review 1 for Proposal and Team Charter, Gate Review 2 for Project Charter readiness, and full Rehearsal ahead of presentation delivery',
-      'Highlight preparation rule: status updates posted 12 hours before syncs',
-      'Note that all meeting decisions are logged with explicit action owners and due dates'
+      'Walk through the five governance stages set at 20:00 MYT: Kickoff, Thursday Weekly Syncs as needed, Gate Review 1 (Proposal/Charter), Gate Review 2 (Project Charter), and full Rehearsal',
+      'Highlight 12-hour pre-sync status updates to keep meetings focused',
+      'Confirm every decision is logged with an explicit action owner and due date'
     ],
-    transition: 'Advance to Slide 8 for venues, communication SLAs, and cost baseline',
-    cue: 'Keep each governance stage to one crisp sentence'
+    transition: 'Advance to Slide 8 for venues, WeChat/GitHub SLAs, and cost baseline',
+    cue: 'Keep timeline explanation crisp'
   },
   {
     id: 'locations-comms',
     title: 'Locations, Communication SLA & MYR 2,585 Baseline',
     section: 'Speaker 4 · Tan Shirong (Cost & Risk Lead)',
-    minutes: 0.8,
-    purpose: 'Detail hybrid collaboration venues, response-time rules, and the Task 1 cost/risk baseline',
+    minutes: 0.75,
+    purpose: 'Detail hybrid venues, response SLAs, and the Task 1 cost/risk baseline',
     talk: [
-      'State meeting venues: primary online on Google Meet, in-person at UTM Faculty of Computing Level 5, shared Google Docs + GitHub workspace',
-      'State communication SLAs: WeChat for daily sync, GitHub Issues for task tracking and peer review, 24-hour routine and same-day urgent response',
-      'Report the planned MYR 2,585 phase-by-phase budget baseline alongside ongoing support cost analysis and risk register'
+      'Cover venues: Google Meet online, UTM Faculty of Computing Level 5 in person, Google Docs + GitHub workspace',
+      'Cover SLAs: WeChat for daily sync, GitHub Issues for reviews, 24h routine and same-day urgent response',
+      'Report the planned MYR 2,585 budget estimate across 90 hours alongside ongoing IT support analysis and risk register'
     ],
     transition: 'Hand over to Zhang Shuai for team rules, ethics, quality verification, and references',
-    cue: 'Clearly frame MYR 2,585 as the planned estimate baseline'
+    cue: 'Frame MYR 2,585 clearly as a planned estimate'
   },
   {
     id: 'rules-ethics-quality',
     title: 'Team Rules, Ethics, Verification & References',
     section: 'Speaker 5 · Zhang Shuai (Quality & Closure Lead)',
-    minutes: 1.2,
-    purpose: 'Cover Charter Section 8 team goals, values, data privacy ethics, escalation rules, quality checks, and 7 APA references',
+    minutes: 1.15,
+    purpose: 'Cover Charter Section 8 goals, values, data privacy ethics, escalation rules, quality verification, and 7 APA references',
     talk: [
-      'State goals & values: deliver Task 1 (Proposal & Charter), Task 2 (Project Charter), and group presentations on schedule with constructive 24-hour peer review grounded in metrics and costs',
-      'Highlight strict ethics & privacy: honest reporting, APA 7th citation, and zero API keys or private data in shared repos',
-      'Explain verification & closure: comparative retrieval speed tests, pre-launch RAG outage check with sysadmin, and IT handover',
-      'Confirm charter sign-off by all 5 members and list our 7 academic & PMBOK 7th ed. references'
+      'Summarize Goals & Values: timely delivery of Task 1, Task 2, and presentations plus 24-hour constructive peer review',
+      'Emphasize Ethics & Data Privacy: honest reporting, APA 7th citation, and zero API keys or private files in shared repos',
+      'Highlight Operational Rules, pre-launch sysadmin RAG outage tests, comparative timing checks, and 7 peer-reviewed & PMBOK foundations'
     ],
     transition: 'Hand back to Xingjian Tian for final synthesis and closing',
-    cue: 'Pause slightly on cell 05 to emphasize pre-launch fallback testing'
+    cue: 'Emphasize blue Cell 05 Pre-Release Benchmark & UAT Gate'
   },
   {
     id: 'closing',
     title: 'Closing Pillars & Q&A Invitation',
     section: 'Speaker 1 · Xingjian Tian (Team Leader)',
-    minutes: 0.8,
+    minutes: 0.7,
     purpose: 'Synthesize PerClip value, resilient scope, and disciplined governance before opening Q&A',
     talk: [
-      'Recap Pillar 1: real-world value defined by 4/5 users retrieving in 60s plus support cost review',
-      'Recap Pillar 2: focused self-hosted Android + cited RAG scope with verified offline degradation',
-      'Recap Pillar 3: five signed members, 90-hour / MYR 2,585 baseline, and transparent governance',
-      'Thank Dr. Nabil and classmates and invite questions'
+      'Recap Pillar 1: 4/5 users in <= 60s target evaluated alongside onboarding and ongoing support costs',
+      'Recap Pillar 2: focused self-hosted Android capture, source-cited RAG, and verified offline fallback',
+      'Recap Pillar 3: five signed members, 90h / MYR 2,585 baseline, and transparent governance; open Q&A'
     ],
-    transition: 'Pause 2 seconds, smile, and invite Q&A',
-    cue: 'Finish cleanly under the 10-minute group limit (~8.6 min spoken)'
+    transition: 'Pause 2 seconds and invite questions from Dr. Nabil and classmates',
+    cue: 'Keep Slide 10 open during Q&A'
   }
 ];
 window.__SPEAKER_NOTES__ = SPEAKER_NOTES;
@@ -4496,6 +4564,17 @@ if(motion){
       lastCh = nextCh;
       return;
     }
+    if (videoReady && video) {
+      if (activeIdx === 1 && !window.__lowPowerMode &&
+          !document.body.classList.contains('ppt-preview') &&
+          !document.body.classList.contains('ppt-presenter')) {
+        if (prevSlide !== 1) video.currentTime = 0;
+        video.play().catch(()=>{});
+      } else {
+        if (theaterOpen) closeTheater();
+        video.pause();
+      }
+    }
     if (nextCh !== lastCh) {
       lastCh = nextCh;
       // Show brief handover curtain on interactive chapter entry (when low-power is off)
@@ -4541,6 +4620,18 @@ if(motion){
         return;
       }
     }
+    if (theaterOpen && (e.key === 'Escape' || (e.key && e.key.toLowerCase() === 'v'))) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeTheater();
+      return;
+    }
+    if (currentSlide === 1 && videoReady && e.key && e.key.toLowerCase() === 'v' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (theaterOpen) closeTheater(); else openTheater();
+      return;
+    }
     if (e.key && e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       e.stopPropagation();
@@ -4548,6 +4639,86 @@ if(motion){
       else showCurtain(SLIDE_TO_CH[currentSlide] ?? 0, 0);
     }
   }, true);
+
+
+  // Drop-In Demo Video Controller (Slide 2 = index 1)
+  const vStage = document.getElementById('demo-video-stage');
+  const video = document.getElementById('perclip-demo-video');
+  const vPlay = document.getElementById('v-play-btn');
+  const vMute = document.getElementById('v-mute-btn');
+  const vExpand = document.getElementById('v-expand-btn');
+  const theater = document.getElementById('video-theater');
+  const theaterFrame = theater?.querySelector('.theater-frame');
+  const vtPlay = document.getElementById('vt-play-btn');
+  const vtMute = document.getElementById('vt-mute-btn');
+  const vtClose = document.getElementById('vt-close-btn');
+
+  let videoReady = false;
+  let theaterOpen = false;
+
+  function syncVideoBtns(){
+    if (!video) return;
+    const playLabel = video.paused ? 'PLAY' : 'PAUSE';
+    const muteLabel = video.muted ? 'UNMUTE' : 'MUTE';
+    if (vPlay) vPlay.textContent = playLabel;
+    if (vtPlay) vtPlay.textContent = playLabel;
+    if (vMute) vMute.textContent = muteLabel;
+    if (vtMute) vtMute.textContent = muteLabel;
+  }
+
+  function openTheater(){
+    if (!videoReady || !theater || !theaterFrame || !video || theaterOpen) return;
+    theaterOpen = true;
+    theaterFrame.prepend(video);
+    theater.classList.add('is-open');
+    theater.setAttribute('aria-hidden', 'false');
+    video.play().catch(()=>{});
+    syncVideoBtns();
+  }
+
+  function closeTheater(){
+    if (!theaterOpen || !vStage || !video || !theater) return;
+    theaterOpen = false;
+    vStage.prepend(video);
+    theater.classList.remove('is-open');
+    theater.setAttribute('aria-hidden', 'true');
+    syncVideoBtns();
+  }
+
+  function togglePlay(){
+    if (!videoReady || !video) return;
+    if (video.paused) video.play().catch(()=>{});
+    else video.pause();
+    syncVideoBtns();
+  }
+
+  function toggleMute(){
+    if (!videoReady || !video) return;
+    video.muted = !video.muted;
+    syncVideoBtns();
+  }
+
+  if (video && vStage) {
+    video.addEventListener('loadedmetadata', () => {
+      videoReady = true;
+      vStage.classList.add('is-ready');
+      if (currentSlide === 1 && !window.__lowPowerMode &&
+          !document.body.classList.contains('ppt-preview') &&
+          !document.body.classList.contains('ppt-presenter')) {
+        video.play().catch(()=>{});
+      }
+      syncVideoBtns();
+    });
+    video.addEventListener('play', syncVideoBtns);
+    video.addEventListener('pause', syncVideoBtns);
+    vPlay?.addEventListener('click', togglePlay);
+    vtPlay?.addEventListener('click', togglePlay);
+    vMute?.addEventListener('click', toggleMute);
+    vtMute?.addEventListener('click', toggleMute);
+    vExpand?.addEventListener('click', openTheater);
+    vtClose?.addEventListener('click', closeTheater);
+    theater?.addEventListener('click', (e) => { if (e.target === theater) closeTheater(); });
+  }
 
   renderDock(currentSlide);
   syncFromNav();

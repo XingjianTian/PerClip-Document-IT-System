@@ -1,0 +1,16 @@
+DROP YOUR PERCLIP DEMO VIDEO HERE
+================================
+
+Exact filename required:
+  perclip-demo.mp4
+
+Recommended format:
+  - Container / Codec: MP4 (H.264 / AAC)
+  - Aspect Ratio: 16:9 landscape (e.g., 1920x1080 or 1280x720)
+  - Duration: <= 30 seconds
+
+How it works automatically:
+1. Before you add `perclip-demo.mp4`, Slide 2 cleanly displays the 3 PerClip Android screenshots (`images/02-perclip-prototype-21x9.png`) with zero broken video boxes.
+2. Once `presentation/slides/media/perclip-demo.mp4` exists, opening `presentation/slides/index.html` automatically detects it, activates the right-side 16:9 video player on Slide 2, and starts muted playback when entering Slide 2.
+3. On Slide 2, press [V] (or click PLAY / UNMUTE / THEATER) to control playback or expand to full screen.
+4. Exporting PDF hides the video overlay automatically so the submitted 10-page PDF always shows crisp screenshots cleanly.
