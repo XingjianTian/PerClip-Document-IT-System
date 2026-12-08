@@ -1870,7 +1870,7 @@
     .slide{width:16in!important;height:9in!important;flex:none!important;position:relative!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important;page-break-inside:avoid!important;break-inside:avoid!important}
     .slide:last-child{page-break-after:auto!important;break-after:auto!important}
     .canvas-card{width:16in!important;height:9in!important}
-    [data-anim],.row-fill,.tl-node,.stack-block,.bar-tower,.sub-card,.col,.vrule,.kpi-cell,.card-fill,.card-accent,.card-ink,.timeline-h,.timeline-h .dot,.timeline-h .label{opacity:1!important;transform:none!important}
+    [data-anim],[data-anim="title-block"] > div,[data-anim="line"] > div,[data-anim="up"] > div,.chrome-min,.cover-row,.half,.kpi-thin,.timeline-h .th-node,.duo-compare .col,.duo-compare .vrule,.row-fill,.tl-node,.stack-block,.bar-tower,.sub-card,.col,.vrule,.kpi-cell,.card-fill,.card-accent,.card-ink,.timeline-h,.timeline-h .dot,.timeline-h .label{opacity:1!important;transform:none!important}
     .timeline-h .th-node .label{transform:translateX(-50%)!important}
   }
 </style>
@@ -1937,7 +1937,10 @@
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:1.8vh">
       <div data-anim="kicker" class="t-meta" style="color:rgba(var(--accent-on-rgb),.9);font-size:min(16px,2.22vh);font-weight:600;letter-spacing:.18em">PROJECT PROPOSAL, TEAM CHARTER &amp; PM PLANNING BASELINE · GROUP 2 (TEAM PERCLIP)</div>
 
-      <h1 data-anim="title" style="align-self:center;font-family:var(--sans);font-weight:200;font-size:min(6.4vw,11.2vh);line-height:.98;letter-spacing:-.03em;color:var(--accent-on)">PerClip RAG<br/>Document <span style="font-style:italic;font-weight:300">Management System</span></h1>
+      <h1 data-anim="title" style="align-self:center;display:flex;flex-direction:column;gap:0;font-family:var(--sans);color:var(--accent-on);margin:0">
+        <span style="font-weight:600;font-size:min(10vw,17.8vh);line-height:.95;letter-spacing:-.035em">PerClip</span>
+        <span style="font-size:min(4.5vw,8vh);line-height:1.05;letter-spacing:-.008em;font-style:italic"><strong style="font-weight:700;letter-spacing:-.01em;margin-right:.24em">RAG</strong><span style="font-weight:200">Document Management System</span></span>
+      </h1>
 
       <div data-anim="bottom" style="display:flex;flex-direction:column;gap:1.5vh">
         <div class="agenda-strip">
